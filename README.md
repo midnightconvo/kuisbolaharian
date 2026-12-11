@@ -2,7 +2,8 @@
 
 Kuis sepak bola harian bergaya game piksel, dibuat untuk layar HP dalam posisi potret.
 
-- Setiap hari ada 6 soal yang sama untuk semua pemain, dengan waktu 25 detik per soal.
+- Pemain masuk dengan username sendiri atau sebagai tamu (nama legenda + angka acak, misalnya `adriano2015`), lalu memilih posisi favorit: CF, AM, CM, DM, WG, WB, CB, atau GK.
+- Setiap hari ada 6 soal yang sama untuk semua pemain, dengan waktu 25 detik per soal. Soal berganti pukul 00.00 WIB.
 - **Tebak tepat:** jawaban benar bernilai 100 poin, salah 0.
 - **Tebak statistik:** pemain menyebut satu nama dari lima besar. Peringkat 1 = 100, 2 = 80, 3 = 60, 4 = 40, 5 = 20.
 - Poin menjadi jarak lari si Nomor 10. Jawaban 100 poin dibayar dengan **Roulette**, 60–80 poin dengan **Elastico**, dan 20–40 poin dengan **Nutmeg** melewati bek lawan.
@@ -75,7 +76,15 @@ Hal yang perlu diperhatikan:
 - Pemain yang sudah mulai bermain hari itu tetap memakai soal saat mereka mulai. Perubahan `soal.json` hanya berlaku untuk pemain yang belum mulai.
 - Kalau format `soal.json` rusak (misalnya ada koma yang hilang), halaman memakai soal contoh bawaan. Cek formatnya dengan validator JSON sebelum commit.
 
+## Klasemen mingguan (Supabase)
+
+- Skor setiap pemain dikirim ke database Supabase saat kuis selesai. Kalau koneksi gagal, skor disimpan dulu di HP dan dikirim otomatis saat koneksi pulih.
+- Klasemen menjumlahkan skor Sabtu–Jumat (WIB) dan mulai dari nol lagi setiap Sabtu 00.00 WIB. Tombol **Klasemen minggu ini** di layar hasil menampilkan top 5 dan peringkat pemain sendiri.
+- Kalau skor total sama, yang di atas adalah pemain dengan skor harian tertinggi, lalu yang lebih dulu mencapai totalnya.
+- Skema database ada di `supabase/setup.sql`. Jalankan sekali di Supabase SQL Editor.
+- Akun tersimpan di browser HP masing-masing. Kalau data browser dihapus atau berganti HP, akun lama tidak bisa dipakai lagi.
+
 ## Catatan
 
-- Skor, riwayat, dan statistik tersimpan di browser masing-masing pemain (localStorage). Belum ada papan peringkat antarpemain.
+- Statistik pribadi (riwayat dan sebaran gelar) tetap tersimpan di browser masing-masing pemain.
 - Panel admin dan bank soal bersama hanya berfungsi di versi yang dibuka di Claude. Di GitHub Pages, soal diatur lewat `soal.json`.
