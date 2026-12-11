@@ -1,0 +1,79 @@
+# Kuis Bola Harian
+
+Kuis sepak bola harian bergaya game piksel, dibuat untuk layar HP dalam posisi potret.
+
+- Setiap hari ada 6 soal yang sama untuk semua pemain, dengan waktu 25 detik per soal.
+- **Tebak tepat:** jawaban benar bernilai 100 poin, salah 0.
+- **Tebak statistik:** pemain menyebut satu nama dari lima besar. Peringkat 1 = 100, 2 = 80, 3 = 60, 4 = 40, 5 = 20.
+- Poin menjadi jarak lari si Nomor 10. Tempat ia berhenti menentukan akhir lari dan gelar harian pemain.
+
+| Skor | Gelar | Akhir lari |
+|---|---|---|
+| 500–600 | The Professor | Gol |
+| 400–499 | The Manager | Bola kena tiang |
+| 300–399 | The Regular Fans | Bola melambung ke tribun |
+| 200–299 | Not Enough Shoot | Tertahan di lingkaran tengah |
+| 100–199 | Throw Out Player | Kartu merah |
+| 0–99 | Know Nothing | Belum keluar terowongan |
+
+## Menayangkan lewat GitHub Pages
+
+1. Buka **Settings → Pages** di repo ini.
+2. Di bagian **Build and deployment**, pilih **Source: Deploy from a branch**.
+3. Pilih branch **main**, folder **/ (root)**, lalu klik **Save**.
+4. Tunggu 1–2 menit. Kuis bisa dibuka di **https://midnightconvo.github.io/kuisbolaharian/**
+
+## Menambah soal (`soal.json`)
+
+Semua soal buatan sendiri disimpan di file `soal.json`. Untuk mengubahnya, buka file itu di GitHub, klik ikon pensil, edit, lalu klik **Commit changes**. Halaman akan memakai isi terbaru setelah dimuat ulang.
+
+```json
+{
+  "contoh": true,
+  "soal": [
+    {
+      "t": "e",
+      "q": "Siapa pemain bernomor punggung 7 di Real Madrid pada musim 2017/2018?",
+      "a": "Cristiano Ronaldo",
+      "al": ["ronaldo", "cr7"],
+      "tgl": "2026-12-25"
+    },
+    {
+      "t": "s",
+      "q": "Siapa pencetak gol terbanyak sepanjang masa Real Madrid?",
+      "u": "gol",
+      "l": [
+        { "n": "Cristiano Ronaldo", "al": ["ronaldo", "cr7"], "v": 450 },
+        { "n": "Karim Benzema", "v": 354 },
+        { "n": "Raúl", "al": ["raul"], "v": 323 },
+        { "n": "Alfredo Di Stéfano", "al": ["di stefano"], "v": 308 },
+        { "n": "Santillana", "v": 290 }
+      ]
+    }
+  ]
+}
+```
+
+Arti setiap kolom:
+
+| Kolom | Isi |
+|---|---|
+| `contoh` | `true` agar 39 soal contoh bawaan ikut diacak, `false` untuk memakai soal Anda saja. Kalau soal Anda kurang dari 4 tebak tepat dan 2 tebak statistik untuk satu hari, soal contoh tetap dipakai untuk melengkapi. |
+| `t` | Tipe soal: `"e"` untuk tebak tepat, `"s"` untuk tebak statistik. |
+| `q` | Teks pertanyaan. |
+| `a` | Khusus tebak tepat: jawaban benar. |
+| `al` | Opsional: jawaban lain yang juga diterima. Huruf besar, tanda aksen, dan nama belakang (minimal 4 huruf) sudah otomatis diterima. |
+| `u` | Khusus tebak statistik: satuan angka, misalnya `"gol"`, `"laga"`, atau `"gelar"`. |
+| `l` | Khusus tebak statistik: tepat 5 baris, urut dari peringkat 1. Setiap baris berisi `n` (nama), `al` (opsional), dan `v` (angka, opsional). |
+| `tgl` | Opsional: tanggal tayang `"YYYY-MM-DD"`. Kalau dikosongkan, soal masuk bank acak. |
+
+Hal yang perlu diperhatikan:
+
+- Setiap tanggal memuat paling banyak 4 soal tebak tepat dan 2 soal tebak statistik. Soal berlebih untuk tanggal yang sama tidak ditampilkan.
+- Pemain yang sudah mulai bermain hari itu tetap memakai soal saat mereka mulai. Perubahan `soal.json` hanya berlaku untuk pemain yang belum mulai.
+- Kalau format `soal.json` rusak (misalnya ada koma yang hilang), halaman memakai soal contoh bawaan. Cek formatnya dengan validator JSON sebelum commit.
+
+## Catatan
+
+- Skor, riwayat, dan statistik tersimpan di browser masing-masing pemain (localStorage). Belum ada papan peringkat antarpemain.
+- Panel admin dan bank soal bersama hanya berfungsi di versi yang dibuka di Claude. Di GitHub Pages, soal diatur lewat `soal.json`.
