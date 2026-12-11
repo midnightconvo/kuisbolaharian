@@ -67,12 +67,12 @@ Arti setiap kolom:
 | `a` | Khusus tebak tepat: jawaban benar. |
 | `al` | Opsional: jawaban lain yang juga diterima. Huruf besar, tanda aksen, dan nama belakang (minimal 4 huruf) sudah otomatis diterima. |
 | `u` | Khusus tebak statistik: satuan angka, misalnya `"gol"`, `"laga"`, atau `"gelar"`. |
-| `l` | Khusus tebak statistik: tepat 5 baris, urut dari peringkat 1. Setiap baris berisi `n` (nama), `al` (opsional), dan `v` (angka, opsional). |
+| `l` | Khusus tebak statistik: tepat 5 baris, urut dari peringkat 1. Setiap baris berisi `n` (nama), `al` (opsional), dan `v` (angka, opsional). Nama depan atau nama belakang saja (minimal 3 huruf) otomatis diterima. Nilai `v` yang sama dihitung sebagai peringkat yang sama dan mendapat poin yang sama. |
 | `tgl` | Opsional: tanggal tayang `"YYYY-MM-DD"`. Kalau dikosongkan, soal masuk bank acak. |
 
 Hal yang perlu diperhatikan:
 
-- Setiap tanggal memuat paling banyak 4 soal tebak tepat dan 2 soal tebak statistik. Soal berlebih untuk tanggal yang sama tidak ditampilkan.
+- Kalau ada 6 soal atau lebih yang dijadwalkan untuk satu tanggal, 6 soal pertama dipakai apa adanya sesuai urutan di file, berapa pun campuran tipenya. Kalau kurang dari 6, sisanya diisi soal acak.
 - Pemain yang sudah mulai bermain hari itu tetap memakai soal saat mereka mulai. Perubahan `soal.json` hanya berlaku untuk pemain yang belum mulai.
 - Kalau format `soal.json` rusak (misalnya ada koma yang hilang), halaman memakai soal contoh bawaan. Cek formatnya dengan validator JSON sebelum commit.
 

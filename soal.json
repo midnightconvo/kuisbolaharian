@@ -1,4 +1,71 @@
 {
   "contoh": true,
-  "soal": []
+  "soal": [
+    {
+      "id": "q001",
+      "t": "e",
+      "q": "Siapa pemain yang menggunakan nomor punggung 10 di Aston Villa pada musim 2026/2027?",
+      "a": "Emiliano Buendia",
+      "al": ["Emi Buendia", "Buendia"],
+      "tgl": "2026-12-11"
+    },
+    {
+      "id": "q002",
+      "t": "e",
+      "q": "Siapa pemain dengan nilai transfer termahal yang pernah didatangkan Wolverhampton Wanderers?",
+      "a": "Matheus Cunha",
+      "al": ["Cunha"],
+      "tgl": "2026-12-11"
+    },
+    {
+      "id": "q003",
+      "t": "s",
+      "q": "Siapa pencetak gol terbanyak sepanjang sejarah Serie A?",
+      "u": "gol",
+      "l": [
+        { "n": "Silvio Piola", "al": ["Silvio", "Piola"], "v": 274 },
+        { "n": "Francesco Totti", "al": ["Francesco", "Totti"], "v": 250 },
+        { "n": "Gunnar Nordahl", "al": ["Gunnar", "Nordahl"], "v": 225 },
+        { "n": "Giuseppe Meazza", "al": ["Giuseppe", "Meazza"], "v": 216 },
+        { "n": "Jose Altafini", "al": ["Jose", "Altafini"], "v": 216 }
+      ],
+      "tgl": "2026-12-11"
+    },
+    {
+      "id": "q004",
+      "t": "s",
+      "q": "Siapa pemain dengan nilai transfer termahal yang pernah didatangkan Manchester City?",
+      "u": "juta pound sterling",
+      "l": [
+        { "n": "Enzo Fernandez", "al": ["Enzo", "Fernandez"], "v": 125 },
+        { "n": "Elliot Anderson", "al": ["Elliot", "Anderson"], "v": 116 },
+        { "n": "Jack Grealish", "al": ["Jack", "Grealish"], "v": 100 },
+        { "n": "Ayyoub Bouaddi", "al": ["Ayyoub", "Bouaddi"], "v": 85.6 },
+        { "n": "Josko Gvardiol", "al": ["Josko", "Gvardiol"], "v": 77.6 }
+      ],
+      "tgl": "2026-12-11"
+    },
+    {
+      "id": "q005",
+      "t": "e",
+      "q": "Pada tahun berapa Piala Dunia mencatatkan total gol terbanyak dalam satu edisi penyelenggaraan?",
+      "a": "2026",
+      "al": ["Piala Dunia 2026", "World Cup 2026"],
+      "tgl": "2026-12-11"
+    },
+    {
+      "id": "q006",
+      "t": "s",
+      "q": "Siapa pemain dengan jumlah penghargaan Premier League Golden Boot terbanyak?",
+      "u": "penghargaan",
+      "l": [
+        { "n": "Thierry Henry", "al": ["Thierry", "Henry"], "v": 4 },
+        { "n": "Mohamed Salah", "al": ["Mohamed", "Salah"], "v": 4 },
+        { "n": "Erling Haaland", "al": ["Erling", "Haaland"], "v": 3 },
+        { "n": "Alan Shearer", "al": ["Alan", "Shearer"], "v": 3 },
+        { "n": "Harry Kane", "al": ["Harry", "Kane"], "v": 3 }
+      ],
+      "tgl": "2026-12-11"
+    }
+  ]
 }

@@ -427,17 +427,33 @@ const validSet=q=>Array.isArray(q)&&q.length===6&&q.every(x=>x&&typeof x.q==="st
    soal baru di bank acak baru ikut dipilih mulai hari berikutnya. */
 let bank=[],useSamples=true;
 function pickSet(d){
-  const k=keyOf(d),start=mid(d).getTime(),out={e:[],s:[]};
+  const k=keyOf(d),start=mid(d).getTime();
   const ranked=list=>list.map(q=>[score(k,q.id),q]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-  for(const t of ["e","s"]){
-    const o=out[t];
-    o.push(...bank.filter(q=>q.t===t&&q.tgl===k).sort((a,b)=>a.c-b.c||(a.id<b.id?-1:1)).slice(0,NEED[t]));
-    const pool=[...(useSamples?SAMPLE:[]),...bank].filter(q=>q.t===t&&!q.tgl&&q.c<start&&!o.includes(q));
-    o.push(...ranked(pool).slice(0,NEED[t]-o.length));
-    if(o.length<NEED[t])o.push(...ranked(SAMPLE.filter(q=>q.t===t&&!o.includes(q))).slice(0,NEED[t]-o.length));
+  const take=(t,n,used)=>{
+    if(n<=0)return[];
+    const pool=[...(useSamples?SAMPLE:[]),...bank].filter(q=>q.t===t&&!q.tgl&&q.c<start&&!used.includes(q));
+    let out=ranked(pool).slice(0,n);
+    if(out.length<n)out=out.concat(ranked(SAMPLE.filter(q=>q.t===t&&!used.includes(q)&&!out.includes(q))).slice(0,n-out.length));
+    return out;
+  };
+  /* Soal terjadwal untuk tanggal ini, sesuai urutan di file / urutan disimpan */
+  const sched=bank.map((q,i)=>[q,i]).filter(([q])=>q.tgl===k).sort((a,b)=>a[0].c-b[0].c||a[1]-b[1]).map(x=>x[0]);
+  if(sched.length>=6)return sched.slice(0,6);
+  if(sched.length){
+    const used=[...sched],cnt=t=>sched.filter(q=>q.t===t).length;
+    let needS=Math.max(0,NEED.s-cnt("s")),needE=6-sched.length-needS;
+    if(needE<0){needS+=needE;needE=0}
+    const fill=take("s",needS,used);used.push(...fill);
+    fill.push(...take("e",needE,used));
+    return[...sched,...fill];
   }
-  const{e,s}=out;return[e[0],s[0],e[1],e[2],s[1],e[3]];
+  const e=take("e",NEED.e,[]),s=take("s",NEED.s,e);
+  return[e[0],s[0],e[1],e[2],s[1],e[3]];
 }
+/* Soal statistik juga menerima nama depan atau nama belakang saja (minimal 3 huruf) */
+const matchS=(g,name,al)=>{if(match(g,name,al))return true;const n=norm(g);if(n.length<3)return false;const t=norm(name).split(" ").filter(Boolean);return n===t[0]||n===t[t.length-1]};
+/* Peringkat dengan nilai seri: nilai sama = peringkat dan poin sama (1, 1, 3, 3, 3) */
+const rankOf=(l,k)=>l[k].v==null?k+1:1+l.filter(x=>x.v!=null&&x.v>l[k].v).length;
 /* ===== Adegan piksel: pemain bola berlari dari terowongan ke gawang ===== */
 const scene=(()=>{
   const cv=document.getElementById("cv"),g=cv.getContext("2d");
@@ -510,7 +526,7 @@ const scene=(()=>{
   function resize(){
     const r=cv.getBoundingClientRect();if(!r.width||!r.height)return;
     const w=Math.max(60,Math.round(VH*r.width/r.height));
-    if(w!==VW||cv.height!==VH){VW=w;cv.width=VW;cv.height=VH;g.imageSmoothingEnabled=false}
+    if(w!==VW||cv.height!==VH){VW=w;cv.width=VW;cv.height=VH;g.imageSmoothingEnabled=false;if(typeof draw==="function"&&lastT)draw(lastT)}
     lastDraw=0;
   }
   if(window.ResizeObserver)new ResizeObserver(resize).observe(cv);else addEventListener("resize",resize);
@@ -838,12 +854,12 @@ function startTimer(){
 function answer(g,to){
   if(view!=="q")return;
   clearInterval(qTimer);
-  const i=day.a.length,it=day.q[i];let p=0,r=0;
+  const i=day.a.length,it=day.q[i];let p=0,r=0,ki=-1;
   if(!to&&g){
     if(it.t==="e"){if(match(g,it.a,it.al))p=100}
-    else{const k=it.l.findIndex(x=>match(g,x.n,x.al));if(k>=0){r=k+1;p=PTS[k]}}
+    else{ki=it.l.findIndex(x=>matchS(g,x.n,x.al));if(ki>=0){r=rankOf(it.l,ki);p=PTS[r-1]}}
   }
-  const rec={g:to?"":g,p,r};if(to)rec.to=1;
+  const rec={g:to?"":g,p,r};if(to)rec.to=1;if(ki>=0)rec.k=ki;
   day.a.push(rec);delete day.cur;
   if(day.a.length===6)day.s=total();
   save();fb=i;view="fb";render();
@@ -858,7 +874,7 @@ function renderFb(){
   let h=`<div class="qhead"><span>SOAL ${i+1}/6</span>${mini6()}<span>${total()} PTS</span></div>
 <div class="verdict ${c}"><span>${label}</span><b>+${a.p}</b></div><div class="card"><p class="chip">${it.t==="e"?"TEBAK TEPAT":"TEBAK STATISTIK"}</p><h2 class="qt">${esc(it.q)}</h2>`;
   h+=`<p class="yours">${a.to?"Waktu habis sebelum menjawab.":a.g?"Jawabanmu: <b>"+esc(a.g)+"</b>":"Soal dilewati."}${it.t==="e"&&!a.p?` Jawaban benar: <b>${esc(it.a)}</b>.`:""}</p>`;
-  if(it.t==="s")h+=`<ol class="top5">${it.l.map((x,k)=>`<li class="${a.r===k+1?"me":""}"><span class="rk">${k+1}</span><span>${esc(x.n)}</span><span class="v">${x.v==null?"":esc((fmt(x.v)+" "+(it.u||"")).trim())}<em>${PTS[k]} PTS</em></span></li>`).join("")}</ol>`;
+  if(it.t==="s")h+=`<ol class="top5">${it.l.map((x,k)=>{const rk=rankOf(it.l,k),me=a.k!=null?a.k===k:a.r===k+1;return `<li class="${me?"me":""}"><span class="rk">${rk}</span><span>${esc(x.n)}</span><span class="v">${x.v==null?"":esc((fmt(x.v)+" "+(it.u||"")).trim())}<em>${PTS[rk-1]} PTS</em></span></li>`}).join("")}</ol>`;
   h+=`</div><button class="pbtn" id="next" type="button">${last?"Lihat akhir lari ▶":"Soal berikutnya ▶"}</button>`;
   $("stage").innerHTML=h;
   $("next").addEventListener("click",()=>{fb=null;if(last){view="done";render();scene.finish(day.s,()=>pop("GOL!","The Professor"));window.scrollTo(0,0)}else beginQ()});
@@ -1213,8 +1229,8 @@ $("af").addEventListener("submit",async e=>{
     if(!tgl)m+=wasEdit?"":" Soal masuk bank acak dan bisa muncul mulai besok.";
     else if(tgl===today)m+=" Soal tayang hari ini untuk pemain yang belum mulai.";
     else m+=` Dijadwalkan tayang ${fmtD(tgl)}.`;
-    if(tgl){const same=bank.filter(x=>x.t===t&&x.tgl===tgl&&x.id!==id).length+1;
-      if(same>NEED[t])m+=` Catatan: tanggal ini sudah berisi ${same} soal ${t==="e"?"tebak tepat":"tebak statistik"}, sedangkan yang tampil hanya ${NEED[t]} soal yang paling awal disimpan.`}
+    if(tgl){const same=bank.filter(x=>x.tgl===tgl&&x.id!==id).length+1;
+      if(same>6)m+=` Catatan: tanggal ini sudah berisi ${same} soal, sedangkan yang tampil hanya 6 soal yang paling awal disimpan.`}
     resetForm();setSt("ast",m,"good");
   }catch(er){setSt("ast",errText(er),"bad")}
   finally{saving=false;$("asave").disabled=false}
