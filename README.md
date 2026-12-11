@@ -5,7 +5,9 @@ Kuis sepak bola harian bergaya game piksel, dibuat untuk layar HP dalam posisi p
 - Setiap hari ada 6 soal yang sama untuk semua pemain, dengan waktu 25 detik per soal.
 - **Tebak tepat:** jawaban benar bernilai 100 poin, salah 0.
 - **Tebak statistik:** pemain menyebut satu nama dari lima besar. Peringkat 1 = 100, 2 = 80, 3 = 60, 4 = 40, 5 = 20.
-- Poin menjadi jarak lari si Nomor 10. Tempat ia berhenti menentukan akhir lari dan gelar harian pemain.
+- Poin menjadi jarak lari si Nomor 10. Jawaban 100 poin dibayar dengan **Roulette**, 60–80 poin dengan **Elastico**, dan 20–40 poin dengan **Nutmeg** melewati bek lawan.
+- Suasana stadion makin meriah setiap skor melewati 101, 201, 301, 401, dan 501: dari tribun sepi, bendera dan spanduk, flare, tifo, sampai kembang api dan konfeti.
+- Tempat si Nomor 10 berhenti menentukan akhir lari dan gelar harian pemain.
 
 | Skor | Gelar | Akhir lari |
 |---|---|---|
