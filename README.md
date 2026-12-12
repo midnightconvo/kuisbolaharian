@@ -3,12 +3,13 @@
 Kuis sepak bola harian bergaya game piksel, dibuat untuk layar HP dalam posisi potret.
 
 - Pemain masuk dengan username sendiri atau sebagai tamu (nama legenda + angka acak, misalnya `adriano2015`), lalu memilih posisi favorit: CF, AM, CM, DM, WG, WB, CB, atau GK.
-- Setiap hari ada 6 soal yang sama untuk semua pemain, dengan waktu 25 detik per soal. Soal berganti pukul 00.00 WIB.
-- **Tebak tepat:** jawaban benar bernilai 100 poin, salah 0.
-- **Tebak statistik:** pemain menyebut satu nama dari lima besar. Peringkat 1 = 100, 2 = 80, 3 = 60, 4 = 40, 5 = 20.
+- Setiap hari ada 6 soal yang sama untuk semua pemain: **2 tebak tepat, 2 statistik, dan 2 pilihan ganda**. Soal berganti pukul 00.00 WIB.
+- **Tebak tepat** (25 detik): jawaban benar bernilai 100 poin, salah 0.
+- **Tebak statistik** (25 detik): pemain menyebut satu nama dari lima besar. Peringkat 1 = 100, 2 = 80, 3 = 60, 4 = 40, 5 = 20.
+- **Pilihan ganda** (15 detik): pemain mengetuk satu dari empat pilihan. Benar 100 poin, salah 0.
 - Poin menjadi jarak lari si Nomor 10. Jawaban 100 poin dibayar dengan **Roulette**, 60–80 poin dengan **Elastico**, dan 20–40 poin dengan **Nutmeg** melewati bek lawan.
 - Suasana stadion makin meriah setiap skor melewati 101, 201, 301, 401, dan 501: dari tribun sepi, bendera dan spanduk, flare, tifo, sampai kembang api dan konfeti.
-- Tempat si Nomor 10 berhenti menentukan akhir lari dan gelar harian pemain.
+- Tempat si Nomor 10 berhenti menentukan akhir lari dan gelar harian pemain. Pemain yang meraih **The Professor** (skor 500 ke atas) disambut pesta stadion: kembang api beruntun, konfeti emas, ombak penonton, dan kilatan kamera.
 
 | Skor | Gelar | Akhir lari |
 |---|---|---|
@@ -26,30 +27,33 @@ Kuis sepak bola harian bergaya game piksel, dibuat untuk layar HP dalam posisi p
 3. Pilih branch **main**, folder **/ (root)**, lalu klik **Save**.
 4. Tunggu 1–2 menit. Kuis bisa dibuka di **https://midnightconvo.github.io/kuisbolaharian/**
 
-## Menambah soal (`soal.json`)
+## Soal: jadwal harian dan bank soal
 
-Semua soal buatan sendiri disimpan di file `soal.json`. Untuk mengubahnya, buka file itu di GitHub, klik ikon pensil, edit, lalu klik **Commit changes**. Halaman akan memakai isi terbaru setelah dimuat ulang.
+Soal disimpan di dua file:
+
+| File | Isi | Kapan dipakai |
+|---|---|---|
+| `soal.json` | **Jadwal harian**: soal yang punya tanggal tayang (`tgl`) | Pada tanggal yang tertulis |
+| `bank-soal.json` | **Bank soal**: cadangan tanpa tanggal, dikelompokkan per tipe | Hari yang jadwalnya kosong atau kurang dari 6 soal |
+
+Untuk mengubah file, buka di GitHub, klik ikon pensil, edit, lalu klik **Commit changes**. Halaman memakai isi terbaru setelah dimuat ulang.
+
+### Jadwal harian (`soal.json`)
+
+Setiap soal menuliskan tipenya di kolom `t`: `"e"` tebak tepat, `"s"` statistik, `"m"` pilihan ganda.
 
 ```json
 {
-  "contoh": true,
   "soal": [
+    { "id": "q101", "t": "e", "q": "Siapa pemain bernomor punggung 7 di Real Madrid pada musim 2017/2018?", "a": "Cristiano Ronaldo", "al": ["ronaldo", "cr7"], "tgl": "2026-12-25" },
+    { "id": "q102", "t": "m", "q": "Di negara mana Piala Dunia 2014 digelar?", "a": "Brasil", "o": ["Afrika Selatan", "Rusia", "Jerman"], "tgl": "2026-12-25" },
     {
-      "t": "e",
-      "q": "Siapa pemain bernomor punggung 7 di Real Madrid pada musim 2017/2018?",
-      "a": "Cristiano Ronaldo",
-      "al": ["ronaldo", "cr7"],
-      "tgl": "2026-12-25"
-    },
-    {
-      "t": "s",
-      "q": "Siapa pencetak gol terbanyak sepanjang masa Real Madrid?",
-      "u": "gol",
+      "id": "q103", "t": "s", "q": "Siapa pencetak gol terbanyak sepanjang masa Real Madrid?", "u": "gol", "tgl": "2026-12-25",
       "l": [
-        { "n": "Cristiano Ronaldo", "al": ["ronaldo", "cr7"], "v": 450 },
+        { "n": "Cristiano Ronaldo", "al": ["cr7"], "v": 450 },
         { "n": "Karim Benzema", "v": 354 },
-        { "n": "Raúl", "al": ["raul"], "v": 323 },
-        { "n": "Alfredo Di Stéfano", "al": ["di stefano"], "v": 308 },
+        { "n": "Raúl", "v": 323 },
+        { "n": "Alfredo Di Stéfano", "v": 308 },
         { "n": "Santillana", "v": 290 }
       ]
     }
@@ -57,24 +61,41 @@ Semua soal buatan sendiri disimpan di file `soal.json`. Untuk mengubahnya, buka 
 }
 ```
 
-Arti setiap kolom:
+- Kalau ada 6 soal atau lebih untuk satu tanggal, 6 soal pertama dipakai apa adanya sesuai urutan di file, berapa pun campuran tipenya.
+- Kalau kurang dari 6, sisanya diambil dari bank soal supaya komposisinya mendekati 2 tebak tepat, 2 statistik, dan 2 pilihan ganda.
+
+### Bank soal (`bank-soal.json`)
+
+Isinya sama dengan format jadwal, tapi tanpa `t` dan `tgl`, karena tipenya ditentukan oleh kelompoknya:
+
+```json
+{
+  "tepat": [ { "id": "t001", "q": "...", "a": "...", "al": ["..."] } ],
+  "statistik": [ { "id": "s001", "q": "...", "u": "gol", "l": [ { "n": "...", "v": 0 } ] } ],
+  "pilihan_ganda": [ { "id": "m001", "q": "...", "a": "jawaban benar", "o": ["pengecoh 1", "pengecoh 2", "pengecoh 3"] } ]
+}
+```
+
+Hari tanpa jadwal mengambil 2 soal acak dari setiap kelompok, dan hasil acakannya sama untuk semua pemain. Soal yang sama bisa muncul lagi di hari lain, jadi makin banyak isi bank, makin jarang soal berulang. Saat ini bank berisi 30 tebak tepat, 9 statistik, dan 22 pilihan ganda.
+
+### Arti setiap kolom
 
 | Kolom | Isi |
 |---|---|
-| `contoh` | `true` agar 39 soal contoh bawaan ikut diacak, `false` untuk memakai soal Anda saja. Kalau soal Anda kurang dari 4 tebak tepat dan 2 tebak statistik untuk satu hari, soal contoh tetap dipakai untuk melengkapi. |
-| `t` | Tipe soal: `"e"` untuk tebak tepat, `"s"` untuk tebak statistik. |
+| `id` | Kode unik soal, misalnya `q101` atau `t031`. Sebaiknya diisi supaya pengacakan tidak bergeser saat teks soal diperbaiki. |
+| `t` | Khusus `soal.json`: tipe soal, yaitu `"e"`, `"s"`, atau `"m"`. |
 | `q` | Teks pertanyaan. |
-| `a` | Khusus tebak tepat: jawaban benar. |
-| `al` | Opsional: jawaban lain yang juga diterima. Huruf besar, tanda aksen, dan nama belakang (minimal 4 huruf) sudah otomatis diterima. |
-| `u` | Khusus tebak statistik: satuan angka, misalnya `"gol"`, `"laga"`, atau `"gelar"`. |
-| `l` | Khusus tebak statistik: tepat 5 baris, urut dari peringkat 1. Setiap baris berisi `n` (nama), `al` (opsional), dan `v` (angka, opsional). Nama depan atau nama belakang saja (minimal 3 huruf) otomatis diterima. Nilai `v` yang sama dihitung sebagai peringkat yang sama dan mendapat poin yang sama. |
-| `tgl` | Opsional: tanggal tayang `"YYYY-MM-DD"`. Kalau dikosongkan, soal masuk bank acak. |
+| `a` | Tebak tepat dan pilihan ganda: jawaban benar. |
+| `al` | Opsional, tebak tepat dan statistik: jawaban lain yang juga diterima. Huruf besar, tanda aksen, dan nama belakang (minimal 4 huruf) sudah otomatis diterima. |
+| `o` | Khusus pilihan ganda: 3 pengecoh. Urutan keempat pilihan diacak otomatis, tapi sama untuk semua pemain pada hari yang sama. |
+| `u` | Khusus statistik: satuan angka, misalnya `"gol"`, `"laga"`, atau `"gelar"`. |
+| `l` | Khusus statistik: tepat 5 baris, urut dari peringkat 1. Setiap baris berisi `n` (nama), `al` (opsional), dan `v` (angka, opsional). Nama depan atau nama belakang saja (minimal 3 huruf) otomatis diterima. Nilai `v` yang sama dihitung sebagai peringkat yang sama dan mendapat poin yang sama. |
+| `tgl` | Khusus `soal.json`: tanggal tayang `"YYYY-MM-DD"`. |
 
 Hal yang perlu diperhatikan:
 
-- Kalau ada 6 soal atau lebih yang dijadwalkan untuk satu tanggal, 6 soal pertama dipakai apa adanya sesuai urutan di file, berapa pun campuran tipenya. Kalau kurang dari 6, sisanya diisi soal acak.
-- Pemain yang sudah mulai bermain hari itu tetap memakai soal saat mereka mulai. Perubahan `soal.json` hanya berlaku untuk pemain yang belum mulai.
-- Kalau format `soal.json` rusak (misalnya ada koma yang hilang), halaman memakai soal contoh bawaan. Cek formatnya dengan validator JSON sebelum commit.
+- Pemain yang sudah mulai bermain hari itu tetap memakai soal saat mereka mulai. Perubahan file hanya berlaku untuk pemain yang belum mulai.
+- Satu koma atau tanda kutip yang salah membuat seluruh file tidak terbaca. Kalau `bank-soal.json` rusak, halaman memakai soal contoh cadangan yang tertanam di kode (tanpa pilihan ganda). Cek format dengan validator JSON sebelum commit.
 
 ## Klasemen mingguan (Supabase)
 
@@ -87,4 +108,4 @@ Hal yang perlu diperhatikan:
 ## Catatan
 
 - Statistik pribadi (riwayat dan sebaran gelar) tetap tersimpan di browser masing-masing pemain.
-- Panel admin dan bank soal bersama hanya berfungsi di versi yang dibuka di Claude. Di GitHub Pages, soal diatur lewat `soal.json`.
+- Panel admin hanya berfungsi di versi yang dibuka di Claude. Di GitHub Pages, soal diatur lewat `soal.json` dan `bank-soal.json`.

@@ -1,0 +1,168 @@
+{
+  "tepat": [
+    {"id": "t001", "q": "Siapa pemain bernomor punggung 7 di Real Madrid pada musim 2017/2018?", "a": "Cristiano Ronaldo", "al": ["ronaldo", "cr7", "cristiano"]},
+    {"id": "t002", "q": "Negara mana yang menjuarai Piala Dunia 2022 di Qatar?", "a": "Argentina"},
+    {"id": "t003", "q": "Negara mana yang menjuarai Euro 2024 di Jerman?", "a": "Spanyol", "al": ["spain", "espana"]},
+    {"id": "t004", "q": "Negara mana yang menjadi tuan rumah sekaligus juara Piala Dunia pertama tahun 1930?", "a": "Uruguay"},
+    {"id": "t005", "q": "Siapa pemain yang mencetak gol \"Tangan Tuhan\" ke gawang Inggris di Piala Dunia 1986?", "a": "Diego Maradona", "al": ["maradona"]},
+    {"id": "t006", "q": "Siapa pelatih Manchester United dari 1986 hingga 2013?", "a": "Sir Alex Ferguson", "al": ["alex ferguson", "ferguson", "sir alex"]},
+    {"id": "t007", "q": "Klub mana yang secara mengejutkan menjuarai Liga Inggris musim 2015/2016?", "a": "Leicester City", "al": ["leicester"]},
+    {"id": "t008", "q": "Siapa pemain Prancis yang menanduk Marco Materazzi di final Piala Dunia 2006?", "a": "Zinedine Zidane", "al": ["zidane", "zizou"]},
+    {"id": "t009", "q": "Siapa pencetak satu-satunya gol di final Piala Dunia 2010?", "a": "Andrés Iniesta", "al": ["iniesta"]},
+    {"id": "t010", "q": "Siapa pencetak gol kemenangan Jerman di final Piala Dunia 2014?", "a": "Mario Götze", "al": ["gotze", "goetze", "mario goetze"]},
+    {"id": "t011", "q": "Klub mana yang tak terkalahkan sepanjang musim Liga Inggris 2003/2004?", "a": "Arsenal"},
+    {"id": "t012", "q": "Klub Italia mana yang dijuluki Si Nyonya Tua (La Vecchia Signora)?", "a": "Juventus", "al": ["juve"]},
+    {"id": "t013", "q": "Siapa pelatih yang membawa Liverpool juara Liga Champions 2019?", "a": "Jürgen Klopp", "al": ["klopp", "jurgen klopp"]},
+    {"id": "t014", "q": "Siapa peraih Ballon d'Or 2018 yang memutus dominasi Messi dan Ronaldo?", "a": "Luka Modrić", "al": ["modric"]},
+    {"id": "t015", "q": "Klub mana yang menjuarai Liga Champions 2005 setelah tertinggal 0-3 dari AC Milan?", "a": "Liverpool"},
+    {"id": "t016", "q": "Apa julukan Tim Nasional sepak bola Indonesia?", "a": "Garuda", "al": ["timnas garuda", "skuad garuda"]},
+    {"id": "t017", "q": "Stadion di Jakarta yang dibangun untuk Asian Games 1962 dan menjadi markas Timnas Indonesia?", "a": "Gelora Bung Karno", "al": ["gbk", "sugbk", "stadion gelora bung karno", "stadion utama gelora bung karno"]},
+    {"id": "t018", "q": "Dengan nama apa Indonesia tampil sebagai tim Asia pertama di Piala Dunia 1938?", "a": "Hindia Belanda", "al": ["dutch east indies"]},
+    {"id": "t019", "q": "Siapa pemain yang mencetak hat-trick di final Piala Dunia 2022?", "a": "Kylian Mbappé", "al": ["mbappe"]},
+    {"id": "t020", "q": "Siapa kapten Italia saat menjuarai Piala Dunia 2006?", "a": "Fabio Cannavaro", "al": ["cannavaro"]},
+    {"id": "t021", "q": "Klub Inggris mana yang dijuluki The Red Devils?", "a": "Manchester United", "al": ["man united", "man utd", "mu", "manchester utd"]},
+    {"id": "t022", "q": "Siapa pemain pertama yang mencetak gol di lima edisi Piala Dunia berbeda?", "a": "Cristiano Ronaldo", "al": ["ronaldo", "cr7", "cristiano"]},
+    {"id": "t023", "q": "Klub Belanda mana yang terkenal dengan akademi De Toekomst?", "a": "Ajax", "al": ["ajax amsterdam", "afc ajax"]},
+    {"id": "t024", "q": "Klub mana yang menjuarai Liga Champions 2012 lewat adu penalti di Munich?", "a": "Chelsea"},
+    {"id": "t025", "q": "Siapa pelatih asal Korea Selatan yang menangani Timnas Indonesia pada 2020–2025?", "a": "Shin Tae-yong", "al": ["shin tae yong", "sty"]},
+    {"id": "t026", "q": "Negara mana yang menjuarai edisi pertama Piala AFF (Tiger Cup) tahun 1996?", "a": "Thailand"},
+    {"id": "t027", "q": "Siapa pencetak gol tercepat dalam sejarah Piala Dunia, sekitar 11 detik pada 2002?", "a": "Hakan Şükür", "al": ["hakan sukur", "sukur"]},
+    {"id": "t028", "q": "Siapa pemain yang mewarisi nomor 10 Barcelona setelah Messi pergi pada 2021?", "a": "Ansu Fati", "al": ["fati"]},
+    {"id": "t029", "q": "Siapa satu-satunya pemain yang memenangi tiga Piala Dunia?", "a": "Pelé", "al": ["pele", "edson arantes do nascimento"]},
+    {"id": "t030", "q": "Klub mana yang menjadi lawan Barcelona dalam laga El Clásico?", "a": "Real Madrid", "al": ["madrid"]}
+  ],
+  "statistik": [
+    {
+      "id": "s001",
+      "q": "Siapa pencetak gol terbanyak sepanjang masa Real Madrid (semua kompetisi)?",
+      "u": "gol",
+      "l": [
+        {"n": "Cristiano Ronaldo", "al": ["ronaldo", "cr7", "cristiano"], "v": 450},
+        {"n": "Karim Benzema", "al": ["benzema"], "v": 354},
+        {"n": "Raúl", "al": ["raul", "raul gonzalez"], "v": 323},
+        {"n": "Alfredo Di Stéfano", "al": ["di stefano", "distefano"], "v": 308},
+        {"n": "Santillana", "al": ["carlos santillana"], "v": 290}
+      ]
+    },
+    {
+      "id": "s002",
+      "q": "Siapa pemain dengan penampilan terbanyak untuk Real Madrid?",
+      "u": "laga",
+      "l": [
+        {"n": "Raúl", "al": ["raul", "raul gonzalez"], "v": 741},
+        {"n": "Iker Casillas", "al": ["casillas"], "v": 725},
+        {"n": "Manolo Sanchís", "al": ["sanchis", "manuel sanchis"], "v": 710},
+        {"n": "Sergio Ramos", "al": ["ramos"], "v": 671},
+        {"n": "Karim Benzema", "al": ["benzema"], "v": 648}
+      ]
+    },
+    {
+      "id": "s003",
+      "q": "Siapa pemain dengan penampilan terbanyak untuk Barcelona?",
+      "u": "laga",
+      "l": [
+        {"n": "Lionel Messi", "al": ["messi", "leo messi"], "v": 778},
+        {"n": "Xavi", "al": ["xavi hernandez"], "v": 767},
+        {"n": "Sergio Busquets", "al": ["busquets"], "v": 722},
+        {"n": "Andrés Iniesta", "al": ["iniesta"], "v": 674},
+        {"n": "Gerard Piqué", "al": ["pique"], "v": 616}
+      ]
+    },
+    {
+      "id": "s004",
+      "q": "Siapa pencetak gol terbanyak sepanjang masa Arsenal?",
+      "u": "gol",
+      "l": [
+        {"n": "Thierry Henry", "al": ["henry"], "v": 228},
+        {"n": "Ian Wright", "al": ["wright"], "v": 185},
+        {"n": "Cliff Bastin", "al": ["bastin"], "v": 178},
+        {"n": "John Radford", "al": ["radford"], "v": 149},
+        {"n": "Jimmy Brain", "al": ["brain"], "v": 139}
+      ]
+    },
+    {
+      "id": "s005",
+      "q": "Siapa pencetak gol terbanyak sepanjang masa Chelsea?",
+      "u": "gol",
+      "l": [
+        {"n": "Frank Lampard", "al": ["lampard"], "v": 211},
+        {"n": "Bobby Tambling", "al": ["tambling"], "v": 202},
+        {"n": "Kerry Dixon", "al": ["dixon"], "v": 193},
+        {"n": "Didier Drogba", "al": ["drogba"], "v": 164},
+        {"n": "Peter Osgood", "al": ["osgood"], "v": 150}
+      ]
+    },
+    {
+      "id": "s006",
+      "q": "Siapa pencetak gol terbanyak sepanjang masa Tottenham Hotspur?",
+      "u": "gol",
+      "l": [
+        {"n": "Harry Kane", "al": ["kane"], "v": 280},
+        {"n": "Jimmy Greaves", "al": ["greaves"], "v": 266},
+        {"n": "Bobby Smith", "al": ["smith"], "v": 208},
+        {"n": "Martin Chivers", "al": ["chivers"], "v": 174},
+        {"n": "Son Heung-min", "al": ["son", "son heung min", "sonny"], "v": 173}
+      ]
+    },
+    {
+      "id": "s007",
+      "q": "Siapa pencetak gol terbanyak sepanjang masa Paris Saint-Germain?",
+      "u": "gol",
+      "l": [
+        {"n": "Kylian Mbappé", "al": ["mbappe"], "v": 256},
+        {"n": "Edinson Cavani", "al": ["cavani"], "v": 200},
+        {"n": "Zlatan Ibrahimović", "al": ["ibrahimovic", "zlatan"], "v": 156},
+        {"n": "Neymar", "al": ["neymar jr"], "v": 118},
+        {"n": "Pauleta", "v": 109}
+      ]
+    },
+    {
+      "id": "s008",
+      "q": "Siapa pencetak gol terbanyak sepanjang masa Bundesliga?",
+      "u": "gol",
+      "l": [
+        {"n": "Gerd Müller", "al": ["muller", "mueller", "gerd mueller"], "v": 365},
+        {"n": "Robert Lewandowski", "al": ["lewandowski", "lewy"], "v": 312},
+        {"n": "Klaus Fischer", "al": ["fischer"], "v": 268},
+        {"n": "Jupp Heynckes", "al": ["heynckes"], "v": 220},
+        {"n": "Manfred Burgsmüller", "al": ["burgsmuller", "burgsmueller"], "v": 213}
+      ]
+    },
+    {
+      "id": "s009",
+      "q": "Klub mana yang paling banyak menjuarai La Liga (sampai musim 2024/25)?",
+      "u": "gelar",
+      "l": [
+        {"n": "Real Madrid", "al": ["madrid"], "v": 36},
+        {"n": "Barcelona", "al": ["barca", "fc barcelona"], "v": 28},
+        {"n": "Atlético Madrid", "al": ["atletico", "atleti", "atletico de madrid"], "v": 11},
+        {"n": "Athletic Bilbao", "al": ["athletic club", "bilbao"], "v": 8},
+        {"n": "Valencia", "v": 6}
+      ]
+    }
+  ],
+  "pilihan_ganda": [
+    {"id": "m001", "q": "Negara mana yang menjuarai Piala Dunia 2018 di Rusia?", "a": "Prancis", "o": ["Kroasia", "Belgia", "Inggris"]},
+    {"id": "m002", "q": "Klub mana yang menjuarai Liga Champions 2021/22?", "a": "Real Madrid", "o": ["Liverpool", "Manchester City", "Chelsea"]},
+    {"id": "m003", "q": "Apa nama stadion kandang FC Barcelona?", "a": "Camp Nou", "o": ["Santiago Bernabéu", "Mestalla", "Metropolitano"]},
+    {"id": "m004", "q": "Berapa jumlah pemain setiap tim di lapangan saat pertandingan dimulai?", "a": "11", "o": ["9", "10", "12"]},
+    {"id": "m005", "q": "Negara mana yang paling banyak menjuarai Piala Dunia?", "a": "Brasil", "o": ["Jerman", "Italia", "Argentina"]},
+    {"id": "m006", "q": "Di negara mana Piala Dunia 2014 digelar?", "a": "Brasil", "o": ["Afrika Selatan", "Rusia", "Jerman"]},
+    {"id": "m007", "q": "Siapa pelatih Spanyol saat menjuarai Piala Dunia 2010?", "a": "Vicente del Bosque", "o": ["Luis Aragonés", "Luis Enrique", "Julen Lopetegui"]},
+    {"id": "m008", "q": "Klub mana yang dijuluki The Gunners?", "a": "Arsenal", "o": ["Chelsea", "West Ham United", "Tottenham Hotspur"]},
+    {"id": "m009", "q": "Negara mana yang menjuarai Copa América 2021?", "a": "Argentina", "o": ["Brasil", "Uruguay", "Kolombia"]},
+    {"id": "m010", "q": "Klub mana yang berbagi Stadion San Siro dengan AC Milan?", "a": "Inter Milan", "o": ["Juventus", "Napoli", "AS Roma"]},
+    {"id": "m011", "q": "Siapa pemain Brasil yang dijuluki Il Fenomeno?", "a": "Ronaldo Nazário", "o": ["Ronaldinho", "Rivaldo", "Romário"]},
+    {"id": "m012", "q": "Berapa jarak titik penalti dari garis gawang?", "a": "11 meter", "o": ["9,15 meter", "12 meter", "16,5 meter"]},
+    {"id": "m013", "q": "Negara mana yang menjadi tuan rumah Euro 2016?", "a": "Prancis", "o": ["Portugal", "Jerman", "Inggris"]},
+    {"id": "m014", "q": "Klub mana yang dijuluki Macan Kemayoran?", "a": "Persija Jakarta", "o": ["Persib Bandung", "Persebaya Surabaya", "Arema FC"]},
+    {"id": "m015", "q": "Klub mana yang dijuluki Bajul Ijo?", "a": "Persebaya Surabaya", "o": ["PSIS Semarang", "Persija Jakarta", "PSM Makassar"]},
+    {"id": "m016", "q": "Siapa pemain dengan gelar Ballon d'Or terbanyak?", "a": "Lionel Messi", "o": ["Cristiano Ronaldo", "Michel Platini", "Johan Cruyff"]},
+    {"id": "m017", "q": "Berapa kali Real Madrid menjuarai Liga Champions/Piala Champions hingga musim 2023/24?", "a": "15 kali", "o": ["12 kali", "13 kali", "14 kali"]},
+    {"id": "m018", "q": "Klub Belanda mana yang bermarkas di Johan Cruyff Arena?", "a": "Ajax", "o": ["PSV Eindhoven", "Feyenoord", "AZ Alkmaar"]},
+    {"id": "m019", "q": "Negara mana yang menjuarai Piala Asia AFC 2023 (digelar awal 2024)?", "a": "Qatar", "o": ["Yordania", "Korea Selatan", "Jepang"]},
+    {"id": "m020", "q": "Sampai babak apa Timnas Indonesia melaju di Piala Asia AFC 2023?", "a": "16 besar", "o": ["Fase grup", "Perempat final", "Semifinal"]},
+    {"id": "m021", "q": "Negara mana yang menjuarai Piala Dunia Wanita 2023?", "a": "Spanyol", "o": ["Inggris", "Swedia", "Amerika Serikat"]},
+    {"id": "m022", "q": "Siapa pencetak gol kemenangan Spanyol di final Euro 2024?", "a": "Mikel Oyarzabal", "o": ["Lamine Yamal", "Nico Williams", "Dani Olmo"]}
+  ]
+}

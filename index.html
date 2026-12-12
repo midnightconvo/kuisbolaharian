@@ -157,7 +157,7 @@ td.r,th.r{text-align:right;white-space:nowrap}
 /* Login, profil, klasemen */
 .ib.prof{display:flex;align-items:center;gap:6px;max-width:42vw;font:12px var(--px)}
 .ib.prof span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-i.pos{font:11px/1 var(--px);font-style:normal;background:var(--edge);color:var(--bg);padding:4px 5px;flex:none}
+i.pos{font:11px/1 var(--px);font-style:normal;background:var(--ink);color:var(--card);padding:4px 5px;flex:none}
 .login{display:grid;gap:12px}
 .login .h1{margin:0}
 .lbl2{font-weight:700;margin:0 0 6px;display:block}
@@ -196,6 +196,23 @@ i.pos{font:11px/1 var(--px);font-style:normal;background:var(--edge);color:var(-
 .lbl .nm em{font:10px var(--px);font-style:normal;background:var(--red);color:#fff;padding:3px 5px}
 .lbl .pt{font:16px var(--px);text-align:right;white-space:nowrap}
 .lbl .pt small{display:block;font:500 12px var(--tx);color:var(--mut);margin-top:2px}
+
+/* Pilihan ganda */
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{display:flex;align-items:center;gap:10px;min-height:68px;padding:10px;border:3px solid var(--edge);background:var(--card);box-shadow:4px 4px 0 var(--edge);font:700 16px/1.25 var(--tx);text-align:left;cursor:pointer;color:var(--ink)}
+.opt i,.optres i{flex:none;display:grid;place-items:center;width:28px;height:28px;border:2px solid var(--edge);background:var(--yel);color:#2a1f16;font:13px var(--px);font-style:normal}
+.opt span{min-width:0;overflow-wrap:anywhere}
+.opt:active,.opt.pick{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--edge);background:var(--soft)}
+.optres{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.optres li{display:flex;align-items:center;gap:10px;padding:8px 10px;border:2px solid color-mix(in srgb,var(--ink) 30%,transparent);font-size:16px}
+.optres li span{flex:1;min-width:0}
+.optres li b{font:10px var(--px);white-space:nowrap}
+.optres li.ok{border:3px solid var(--edge);background:var(--grn);color:#fff}
+.optres li.bad{border:3px solid var(--edge);background:light-dark(#4a4038,#57506a);color:#fff}
+/* Kartu hasil The Professor */
+.card.pro{border-color:#a8740a;box-shadow:5px 5px 0 #a8740a;background:color-mix(in srgb,#ffc933 20%,var(--card))}
+.probadge{display:inline-block;margin:0 0 10px 8px;padding:5px 8px;border:2px solid var(--edge);background:#ffc933;color:#2a1f16;font:12px/1.4 var(--px);animation:shine 1.2s steps(2) infinite}
+@keyframes shine{50%{background:#fff3b0}}
 </style>
 </head>
 <body>
@@ -373,7 +390,7 @@ const ST=[
 ];
 const EXTRA=["Lionel Messi","Neymar","Luis Suárez","Kaká","Ronaldinho","Gareth Bale","Wayne Rooney","Steven Gerrard","Paolo Maldini","Francesco Totti","Erling Haaland","Mohamed Salah","Kevin De Bruyne","Thomas Müller","Manuel Neuer","Gianluigi Buffon","Andrea Pirlo","Jude Bellingham","Vinícius Júnior","Lamine Yamal","Pep Guardiola","José Mourinho","Carlo Ancelotti","Arsène Wenger","Bambang Pamungkas","Marselino Ferdinan","Brasil","Jerman","Italia","Prancis","Belanda","Portugal","Inggris","Jepang","Korea Selatan","Vietnam","Malaysia","Manchester City","Bayern München","AC Milan","Inter Milan","Borussia Dortmund","Persib Bandung","Persija Jakarta","Tottenham Hotspur","Paris Saint-Germain"];
 const PTS=[100,80,60,40,20];
-const NEED={e:4,s:2};
+const NEED={e:2,s:2,m:2};
 const TT=[[500,"The Professor","500–600","GOL! Si Nomor 10 menuntaskan larinya dan menjebol gawang."],[400,"The Manager","400–499","Sampai di kotak penalti, tapi tembakannya membentur tiang."],[300,"The Regular Fans","300–399","Masuk sepertiga akhir, lalu bolanya melambung ke tribun penonton."],[200,"Not Enough Shoot","200–299","Tertahan di lingkaran tengah tanpa sempat menembak."],[100,"Throw Out Player","100–199","Kena kartu merah sebelum keluar dari lapangan sendiri."],[0,"Know Nothing","0–99","Masih kebingungan di mulut terowongan pemain."]];
 const titleOf=s=>TT.find(t=>s>=t[0]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -410,17 +427,20 @@ const legacySet=d=>{const i=dayIdx(d),e=k=>SAMPLE[PE[md(i*4+k,EX.length)]],s=k=>
 const str=(v,max)=>typeof v==="string"?v.slice(0,max):"";
 const strs=v=>Array.isArray(v)?v.filter(x=>typeof x==="string").map(x=>x.slice(0,80)).slice(0,12):[];
 function clean(id,d){
-  if(!d||(d.t!=="e"&&d.t!=="s"))return null;
+  if(!d||(d.t!=="e"&&d.t!=="s"&&d.t!=="m"))return null;
   const q=str(d.q,400).trim();if(!q)return null;
   const tgl=typeof d.tgl==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d.tgl)?d.tgl:"";
   const c=typeof d.c==="number"&&isFinite(d.c)?d.c:0;
   if(d.t==="e"){const a=str(d.a,120).trim();if(!a)return null;return{id,t:"e",q,a,al:strs(d.al),tgl,c}}
+  if(d.t==="m"){const a=str(d.a,120).trim();const o=[...new Set(strs(d.o).map(x=>x.trim()).filter(x=>x&&x!==a))].slice(0,5);if(!a||!o.length)return null;return{id,t:"m",q,a,o,tgl,c}}
   if(!Array.isArray(d.l)||d.l.length!==5)return null;
   const l=d.l.map(x=>({n:str(x&&x.n,120).trim(),al:strs(x&&x.al),v:x&&typeof x.v==="number"&&isFinite(x.v)?x.v:null}));
   if(l.some(x=>!x.n))return null;
   return{id,t:"s",q,u:str(d.u,30).trim(),l,tgl,c};
 }
-const validSet=q=>Array.isArray(q)&&q.length===6&&q.every(x=>x&&typeof x.q==="string"&&(x.t==="e"&&typeof x.a==="string"||x.t==="s"&&Array.isArray(x.l)&&x.l.length===5));
+const validSet=q=>Array.isArray(q)&&q.length===6&&q.every(x=>x&&typeof x.q==="string"&&(x.t==="e"&&typeof x.a==="string"||x.t==="m"&&typeof x.a==="string"&&Array.isArray(x.o)||x.t==="s"&&Array.isArray(x.l)&&x.l.length===5));
+/* Urutan pilihan ganda diacak, tapi sama untuk semua pemain pada hari yang sama */
+const optsOf=(it,k)=>{const a=[it.a,...it.o],r=rng(fnv(k+"#"+it.id));for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* Pilih 6 soal harian: soal terjadwal untuk tanggal itu dulu, lalu bank acak.
    Bank acak memakai rendezvous hash per tanggal, jadi menambah soal tidak mengacak ulang set lain;
@@ -440,15 +460,18 @@ function pickSet(d){
   const sched=bank.map((q,i)=>[q,i]).filter(([q])=>q.tgl===k).sort((a,b)=>a[0].c-b[0].c||a[1]-b[1]).map(x=>x[0]);
   if(sched.length>=6)return sched.slice(0,6);
   if(sched.length){
-    const used=[...sched],cnt=t=>sched.filter(q=>q.t===t).length;
-    let needS=Math.max(0,NEED.s-cnt("s")),needE=6-sched.length-needS;
-    if(needE<0){needS+=needE;needE=0}
-    const fill=take("s",needS,used);used.push(...fill);
-    fill.push(...take("e",needE,used));
+    const used=[...sched],cnt=t=>sched.filter(q=>q.t===t).length,fill=[];
+    let left=6-sched.length;
+    for(const t of ["s","m"]){const f=take(t,Math.min(left,Math.max(0,NEED[t]-cnt(t))),used);used.push(...f);fill.push(...f);left-=f.length}
+    fill.push(...take("e",left,used));
     return[...sched,...fill];
   }
-  const e=take("e",NEED.e,[]),s=take("s",NEED.s,e);
-  return[e[0],s[0],e[1],e[2],s[1],e[3]];
+  /* Tanpa jadwal: 2 tebak tepat, 2 statistik, 2 pilihan ganda (kalau pilihan ganda kurang, diganti tebak tepat) */
+  const s=take("s",NEED.s,[]),m=take("m",NEED.m,s),e=take("e",6-s.length-m.length,[...s,...m]);
+  const E=[...e],S=[...s],Mq=[...m],out=[];
+  for(const t of ["e","s","m","e","s","m"]){const src=t==="e"?E:t==="s"?S:Mq;if(src.length)out.push(src.shift())}
+  out.push(...E,...S,...Mq);
+  return out.slice(0,6);
 }
 /* Soal statistik juga menerima nama depan atau nama belakang saja (minimal 3 huruf) */
 const matchS=(g,name,al)=>{if(match(g,name,al))return true;const n=norm(g);if(n.length<3)return false;const t=norm(name).split(" ").filter(Boolean);return n===t[0]||n===t[t.length-1]};
@@ -464,7 +487,8 @@ const scene=(()=>{
   const RM=matchMedia("(prefers-reduced-motion: reduce)");
   const isDark=()=>{const t=document.documentElement.getAttribute("data-theme");return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches};
   let VW=140,px=xOf(0),tx=px,cam=0,camSet=false,runT=0,end=null,endT=-1,lastT=0,lastDraw=0,fired=false,onGoal=null;
-  let tier=0,pendTier=null,mv=null,beaten=[],cbs={},arrivedFired=true,nextFw=0,streak=0;
+  let tier=0,pendTier=null,mv=null,beaten=[],cbs={},arrivedFired=true,nextFw=0,streak=0,party=false,partyT=-1;
+  const GOLDS=["#ffd23f","#ffe680","#ffffff","#f2b705","#fff3b0"];
   let parts=[],smoke=[],fw=[],rain=[];
 
   /* Sprite 11×16. h rambut, s kulit, k gelap, j kaus, w putih */
@@ -571,6 +595,12 @@ const scene=(()=>{
     for(let i=0;i<FLAREN[tier];i++){const f=FLARES[i],x=f.x-off;if(x<-4||x>VW+4)continue;
       rect(Math.floor(t*12+i)%2?"#ffd23f":"#ff4a1c",x,f.y,2,2);rect("#ff8a2a",x,f.y+2,2,1)}
     for(const p of smoke){const x=p.x-off;if(x<-3||x>VW+3)continue;g.fillStyle=`rgba(${p.red?"230,120,110":"205,205,210"},${(.5*p.life/p.max).toFixed(3)})`;g.fillRect(Math.round(x),Math.round(p.y),2,2)}
+    /* Pesta The Professor: ombak penonton dan kilatan kamera */
+    if(partyT>=0&&!RM.matches){
+      const up=standsFor(dark,5,true),span=VW+60,wx=Math.round((partyT*90)%span)-30;
+      for(const w of [wx,wx-Math.round(span/2)]){const a=Math.max(0,w-14),b=Math.min(VW,w+14);if(b>a)g.drawImage(up,Math.min(900-1,off+a),0,b-a,34,a,19,b-a,34)}
+      g.fillStyle="#ffffff";for(let i=0;i<12;i++)g.fillRect(Math.floor(Math.random()*VW),22+Math.floor(Math.random()*22),2,1);
+    }
   }
 
   function draw(t){
@@ -690,7 +720,7 @@ const scene=(()=>{
     if(k<.15)return{f:IDLE,x,flip:true};if(k<.7)return{f:WIDE,x,flip:true};return{f:IDLE,x,flip:false};
   }
 
-  function burst(x,y,n,r){const cols=["#ffd23f","#ff4a6e","#7cf0ff","#ffffff","#9dff6a","#c08bff"],c=cols[Math.floor(r()*cols.length)];
+  function burst(x,y,n,r,pal){const cols=pal||["#ffd23f","#ff4a6e","#7cf0ff","#ffffff","#9dff6a","#c08bff"],c=cols[Math.floor(r()*cols.length)];
     for(let i=0;i<n;i++){const a=i/n*Math.PI*2,v=12+r()*12;fw.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c:i%3?c:"#ffffff",life:.9,max:.9})}}
 
   function update(dt,t){
@@ -713,16 +743,21 @@ const scene=(()=>{
       if(pendTier!=null){const up=pendTier>tier;tier=pendTier;pendTier=null;if(up&&!RM.matches){const r=rng(Math.floor(t*1000));for(let i=0;i<3;i++)burst(20+r()*(VW-40),5+r()*9,16,r)}}
       if(cbs.onArrive)cbs.onArrive(tier)}
     if(end&&arrived){if(endT<0)endT=0;else endT+=dt;if(RM.matches)endT=Math.max(endT,3)}
-    if(end==="gol"&&endT>.9&&!fired){fired=true;if(onGoal)onGoal();
+    if(end==="gol"&&endT>.9&&!fired){fired=true;if(party){tier=5;pendTier=null;partyT=0}if(onGoal)onGoal();
       const r=rng(3),cols=["#ffc933","#d8342a","#ffffff","#2f5fc4","#2e9b47"];
       for(let i=0;i<70;i++)parts.push({x:GX-30+r()*60,y:10+r()*16,vx:(r()-.5)*40,vy:r()*-20,c:cols[i%5],h:1+(i%2),life:2.5+r()})}
     /* Partikel suasana */
     if(!RM.matches){
       const off=cam*.6;
       for(let i=0;i<FLAREN[tier];i++){const f=FLARES[i];if(f.x-off<-20||f.x-off>VW+20)continue;if(Math.random()<dt*(6+tier*2))smoke.push({x:f.x+Math.random()*2,y:f.y-1,vx:2+Math.random()*3,vy:-5-Math.random()*4,life:2.2,max:2.2,red:Math.random()<.35})}
-      if(tier>=4&&t>nextFw){const r=Math.random;burst(10+r()*(VW-20),4+r()*10,tier>=5?20:14,r);nextFw=t+(tier>=5?.45+r()*.4:1.6+r()*.8)}
-      if(tier>=5)for(let i=0;i<2;i++)if(Math.random()<dt*7)rain.push({x:Math.random()*VW,y:20,vx:(Math.random()-.5)*6,vy:7+Math.random()*7,c:["#ffd23f","#ff4a6e","#ffffff","#7cf0ff"][Math.floor(Math.random()*4)]});
+      const barrage=partyT>=0&&partyT<6;
+      if(tier>=4&&t>nextFw){const r=Math.random;
+        if(barrage){for(let i=0;i<2;i++)burst(8+r()*(VW-16),3+r()*12,26,r,r()<.6?GOLDS:null);nextFw=t+.12+r()*.18}
+        else{burst(10+r()*(VW-20),4+r()*10,tier>=5?20:14,r,partyT>=0&&r()<.5?GOLDS:null);nextFw=t+(tier>=5?.45+r()*.4:1.6+r()*.8)}}
+      if(tier>=5){const rate=partyT>=0?20:7,pal=partyT>=0?GOLDS:["#ffd23f","#ff4a6e","#ffffff","#7cf0ff"];
+        for(let i=0;i<3;i++)if(Math.random()<dt*rate)rain.push({x:Math.random()*VW,y:20,vx:(Math.random()-.5)*6,vy:7+Math.random()*7,c:pal[Math.floor(Math.random()*pal.length)]})}
     }
+    if(partyT>=0)partyT+=dt;
     for(const p of parts){p.vy+=40*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}
     for(const p of smoke){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}
     for(const p of fw){p.vy+=14*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}
@@ -740,7 +775,7 @@ const scene=(()=>{
   function loop(ts){
     const t=ts/1000,dt=lastT?Math.min(.05,t-lastT):0;lastT=t;
     update(dt,t);
-    const busy=Math.abs(tx-px)>.5||(mv&&!mv.done)||parts.length||fw.length||(end&&endT<3);
+    const busy=Math.abs(tx-px)>.5||(mv&&!mv.done)||parts.length||fw.length||(end&&endT<3)||partyT>=0;
     const idleGap=RM.matches?.5:tier>=3?.05:tier>=1?.1:.12;
     if(busy||t-lastDraw>idleGap){draw(t);lastDraw=t}
     requestAnimationFrame(loop);
@@ -749,7 +784,7 @@ const scene=(()=>{
 
   const END=s=>s>=500?"gol":s>=400?"tiang":s>=300?"tribun":s>=200?"tengah":s>=100?"merah":"terowongan";
   return{
-    place(s){px=tx=xOf(s);end=null;endT=-1;parts=[];fired=false;camSet=false;mv=null;beaten=[];tier=tierOf(s);pendTier=null;arrivedFired=true;cbs={}},
+    place(s){px=tx=xOf(s);end=null;endT=-1;parts=[];fired=false;camSet=false;mv=null;beaten=[];tier=tierOf(s);pendTier=null;arrivedFired=true;cbs={};party=false;partyT=-1},
     runTo(s,opt={}){
       const nx=Math.max(px,xOf(s));
       if(mv&&!mv.done){mv.done=true;beaten.push({x:mv.defX,type:"sit"})}
@@ -758,12 +793,13 @@ const scene=(()=>{
       if(opt.move&&D>4&&!RM.matches){const span=Math.max(10,Math.min(26,D*.8)),start=px+(D-span)/2;mv={type:opt.move,start,span,defX:start+span/2+4,t:-1,done:false}}
       tx=nx;cbs=opt;arrivedFired=false;pendTier=tierOf(s);
     },
-    finish(s,cb){tx=Math.max(px,xOf(s));end=END(s);endT=-1;fired=false;parts=[];onGoal=cb||null;if(pendTier==null)tier=tierOf(s)},
+    finish(s,cb){tx=Math.max(px,xOf(s));end=END(s);endT=-1;fired=false;parts=[];onGoal=cb||null;party=s>=500;partyT=-1;if(pendTier==null)tier=tierOf(s)},
     tierOf,END
   };
 })();
 /* ===== Permainan ===== */
-const SK="kuis-bola-harian-v1",TLIM=25;
+const SK="kuis-bola-harian-v1",TLIM=25,TLIM_M=15;
+const limOf=it=>it&&it.t==="m"?TLIM_M:TLIM;
 let store={days:{}};
 try{const raw=localStorage.getItem(SK);if(raw){const p=JSON.parse(raw);if(p&&p.days&&typeof p.days==="object")store=p}}catch(e){}
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(store))}catch(e){}};
@@ -780,7 +816,7 @@ const END_EMO={gol:"⚽🥅",tiang:"🥅💥",tribun:"🏟️",tengah:"⭕",mera
 function verdict(it,a){
   if(a.to)return["WAKTU HABIS","x"];
   if(!a.g)return["DILEWATI","x"];
-  if(it.t==="e")return a.p?["TEPAT!","g"]:["MELESET","x"];
+  if(it.t==="e"||it.t==="m")return a.p?["TEPAT!","g"]:["MELESET","x"];
   return a.r?[["GOLAZO!","TAJAM!","LUMAYAN","TIPIS","NYARIS"][a.r-1],a.r===1?"g":a.r<=3?"y":"o"]:["MELESET","x"];
 }
 const popQ=[];let popBusy=false;
@@ -790,10 +826,15 @@ const VIBE=["SEPI","HANGAT","RAMAI","MEMANAS","BERGEMURUH","PESTA!"];
 const VIBE_UP=[null,["STADION MULAI HANGAT","skor lewat 101"],["TRIBUN MAKIN RAMAI","skor lewat 201"],["SUASANA MEMANAS","skor lewat 301"],["STADION BERGEMURUH","skor lewat 401"],["PESTA DI STADION!","skor lewat 501"]];
 let vibeT=0;
 function setVibe(t){vibeT=t;const el=$("vibe");el.dataset.t=t;el.innerHTML=`SUASANA <b>${VIBE[t]}</b>`}
+/* Perayaan The Professor (skor ≥ 500): dipanggil saat bola masuk gawang */
+function celebrate(fresh){
+  pop("GOL!","");pop("THE PROFESSOR!","Stadion berpesta untukmu");setVibe(5);
+  if(fresh&&navigator.vibrate)try{navigator.vibrate([90,60,90,60,240])}catch(e){}
+}
 const moveFor=p=>p===100?"roulette":p>=60?"elastico":p>=20?"nutmeg":null;
 
 function updateNames(){
-  const all=[...SAMPLE,...bank].flatMap(q=>q.t==="e"?[q.a]:q.l.map(x=>x.n));
+  const all=[...SAMPLE,...bank].flatMap(q=>q.t==="e"?[q.a]:q.t==="s"?q.l.map(x=>x.n):[]);
   const names=[...new Set([...all,...EXTRA])].sort((a,b)=>a.localeCompare(b,"id"));
   $("names").innerHTML=names.map(n=>`<option value="${esc(n)}"></option>`).join("");
 }
@@ -807,9 +848,9 @@ function renderHome(){
   if(needLogin()){renderLogin();return}
   const n=day.a.length,partial=n>0&&n<6,acct=online()&&authState==="loading"&&!day.q;
   const dstr=now.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"short",timeZone:"Asia/Jakarta"});
-  $("stage").innerHTML=`<div class="card"><p class="chip">KUIS #${day.n} · ${esc(dstr)}</p><h1 class="h1">Bawa si Nomor 10 sampai ke gawang.</h1><p class="lead">Enam pertanyaan bola, 25 detik per soal. Makin tepat jawabanmu, makin jauh ia berlari menggiring bola.</p></div>
+  $("stage").innerHTML=`<div class="card"><p class="chip">KUIS #${day.n} · ${esc(dstr)}</p><h1 class="h1">Bawa si Nomor 10 sampai ke gawang.</h1><p class="lead">Enam pertanyaan bola: 2 tebak tepat, 2 statistik, dan 2 pilihan ganda. Makin tepat jawabanmu, makin jauh ia berlari menggiring bola.</p></div>
 <button class="pbtn" id="go" type="button" ${(ready||day.q)&&!acct?"":"disabled"}>${acct?"Menyiapkan akun…":!ready&&!day.q?"Menyiapkan soal…":partial?`Lanjut · soal ${n+1}/6 ▶`:"Kick-off ▶"}</button>
-<div class="rules"><div><b>100</b><span>tebak tepat</span></div><div><b>20–100</b><span>tebak statistik</span></div><div><b>600</b><span>skor maksimal</span></div></div>
+<div class="rules"><div><b>100</b><span>tebak tepat · 25 dtk</span></div><div><b>20–100</b><span>statistik · 25 dtk</span></div><div><b>100</b><span>pilihan ganda · 15 dtk</span></div></div>
 <div class="links"><button class="lbtn" type="button" data-dlg="help">Cara main</button><button class="lbtn" type="button" data-dlg="titles">Gelar</button><button class="lbtn" type="button" data-dlg="stats">Statistik</button></div>
 ${dbNote?`<p class="note">${esc(dbNote)}</p>`:""}${cdnFail?`<p class="note">Klasemen sedang tidak tersedia. Kamu tetap bisa bermain, tapi skor tidak tercatat.</p>`:""}`;
   $("go").addEventListener("click",start);
@@ -829,13 +870,17 @@ function beginQ(){
 
 function renderQ(){
   const i=day.a.length,it=day.q[i];
-  const chip=it.t==="e"?"TEBAK TEPAT · 100 / 0":"TEBAK STATISTIK · LIMA BESAR";
+  const chip=it.t==="e"?"TEBAK TEPAT · 100 / 0":it.t==="m"?"PILIHAN GANDA · 100 / 0":"TEBAK STATISTIK · LIMA BESAR";
+  const body=it.t==="m"
+    ?`<div class="opts" role="group" aria-label="Pilihan jawaban">${optsOf(it,today).map((o,k)=>`<button class="opt" type="button" data-o="${esc(o)}"><i>${"ABCDEF"[k]}</i><span>${esc(o)}</span></button>`).join("")}</div>`
+    :`<form class="af" id="f" autocomplete="off"><label class="sr" for="ans">Jawaban</label><input class="ans" id="ans" list="names" maxlength="120" placeholder="Ketik jawabanmu…" enterkeyhint="send" autocapitalize="words" spellcheck="false"><button class="pbtn" type="submit">Tendang ▶</button></form>`;
   $("stage").innerHTML=`<div class="qhead"><span>SOAL ${i+1}/6</span>${mini6()}<span>${total()} PTS</span></div>
-<div class="timer"><div class="tbar" aria-hidden="true"><div class="tfill" id="tfill"></div></div><span class="tsec" id="tsec" aria-label="Sisa detik">25</span></div>
+<div class="timer"><div class="tbar" aria-hidden="true"><div class="tfill" id="tfill"></div></div><span class="tsec" id="tsec" aria-label="Sisa detik">${limOf(it)}</span></div>
 <div class="card"><p class="chip">${chip}</p><h2 class="qt">${esc(it.q)}</h2></div>
-<form class="af" id="f" autocomplete="off"><label class="sr" for="ans">Jawaban</label><input class="ans" id="ans" list="names" maxlength="120" placeholder="Ketik jawabanmu…" enterkeyhint="send" autocapitalize="words" spellcheck="false"><button class="pbtn" type="submit">Tendang ▶</button></form>
+${body}
 <button class="ghost" id="skip" type="button">Lewati soal ini (0 poin)</button>`;
-  $("f").addEventListener("submit",e=>{e.preventDefault();const v=$("ans").value.trim();if(v)answer(v,false);else $("ans").focus()});
+  if(it.t==="m")$("stage").querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{b.classList.add("pick");answer(b.dataset.o,false)}));
+  else $("f").addEventListener("submit",e=>{e.preventDefault();const v=$("ans").value.trim();if(v)answer(v,false);else $("ans").focus()});
   $("skip").addEventListener("click",()=>answer("",false));
   startTimer();
 }
@@ -843,9 +888,9 @@ function startTimer(){
   clearInterval(qTimer);
   const upd=()=>{
     if(view!=="q"||!day.cur){clearInterval(qTimer);return}
-    const left=TLIM*1000-(Date.now()-day.cur.t0);
+    const L=limOf(day.q[day.a.length])*1000,left=L-(Date.now()-day.cur.t0);
     if(left<=0){clearInterval(qTimer);answer("",true);return}
-    const f=left/(TLIM*1000),tf=$("tfill"),ts=$("tsec");if(!tf)return;
+    const f=left/L,tf=$("tfill"),ts=$("tsec");if(!tf)return;
     tf.style.width=(Math.ceil(f*25)/25*100)+"%";tf.className="tfill"+(f<.25?" r":f<.5?" o":"");ts.textContent=Math.ceil(left/1000);
   };
   upd();qTimer=setInterval(upd,200);
@@ -857,6 +902,7 @@ function answer(g,to){
   const i=day.a.length,it=day.q[i];let p=0,r=0,ki=-1;
   if(!to&&g){
     if(it.t==="e"){if(match(g,it.a,it.al))p=100}
+    else if(it.t==="m"){if(g===it.a)p=100}
     else{ki=it.l.findIndex(x=>matchS(g,x.n,x.al));if(ki>=0){r=rankOf(it.l,ki);p=PTS[r-1]}}
   }
   const rec={g:to?"":g,p,r};if(to)rec.to=1;if(ki>=0)rec.k=ki;
@@ -872,19 +918,20 @@ function answer(g,to){
 function renderFb(){
   const i=fb,it=day.q[i],a=day.a[i],last=i===5,[label,c]=verdict(it,a);
   let h=`<div class="qhead"><span>SOAL ${i+1}/6</span>${mini6()}<span>${total()} PTS</span></div>
-<div class="verdict ${c}"><span>${label}</span><b>+${a.p}</b></div><div class="card"><p class="chip">${it.t==="e"?"TEBAK TEPAT":"TEBAK STATISTIK"}</p><h2 class="qt">${esc(it.q)}</h2>`;
+<div class="verdict ${c}"><span>${label}</span><b>+${a.p}</b></div><div class="card"><p class="chip">${it.t==="e"?"TEBAK TEPAT":it.t==="m"?"PILIHAN GANDA":"TEBAK STATISTIK"}</p><h2 class="qt">${esc(it.q)}</h2>`;
   h+=`<p class="yours">${a.to?"Waktu habis sebelum menjawab.":a.g?"Jawabanmu: <b>"+esc(a.g)+"</b>":"Soal dilewati."}${it.t==="e"&&!a.p?` Jawaban benar: <b>${esc(it.a)}</b>.`:""}</p>`;
+  if(it.t==="m")h+=`<ul class="optres">${optsOf(it,today).map((o,k)=>`<li class="${o===it.a?"ok":o===a.g?"bad":""}"><i>${"ABCDEF"[k]}</i><span>${esc(o)}</span>${o===it.a?"<b>BENAR</b>":o===a.g?"<b>PILIHANMU</b>":""}</li>`).join("")}</ul>`;
   if(it.t==="s")h+=`<ol class="top5">${it.l.map((x,k)=>{const rk=rankOf(it.l,k),me=a.k!=null?a.k===k:a.r===k+1;return `<li class="${me?"me":""}"><span class="rk">${rk}</span><span>${esc(x.n)}</span><span class="v">${x.v==null?"":esc((fmt(x.v)+" "+(it.u||"")).trim())}<em>${PTS[rk-1]} PTS</em></span></li>`}).join("")}</ol>`;
   h+=`</div><button class="pbtn" id="next" type="button">${last?"Lihat akhir lari ▶":"Soal berikutnya ▶"}</button>`;
   $("stage").innerHTML=h;
-  $("next").addEventListener("click",()=>{fb=null;if(last){view="done";render();scene.finish(day.s,()=>pop("GOL!","The Professor"));window.scrollTo(0,0)}else beginQ()});
+  $("next").addEventListener("click",()=>{fb=null;if(last){view="done";render();scene.finish(day.s,()=>celebrate(true));window.scrollTo(0,0)}else beginQ()});
   $("next").focus({preventScroll:true});
 }
 
 function shareText(){const t=titleOf(day.s),e=scene.END(day.s);return `Kuis Bola Harian #${day.n}\n${day.s}/600 · ${t[1]} ${END_EMO[e]}\n${day.a.map(a=>sq(a.p)).join("")}`}
 function renderDone(){
   const t=titleOf(day.s),e=scene.END(day.s);
-  $("stage").innerHTML=`<div class="card"><p class="chip">KUIS #${day.n} · AKHIR LARI</p><p class="ending">${esc(END_TXT[e])}</p><div class="big">${day.s}<span> / 600</span></div><p class="dsub">GELAR HARI INI</p><p class="ending" style="margin:4px 0 6px">${t[1]}</p><p class="lead">${t[3]}</p><div class="sqs" aria-label="Ringkasan enam jawaban">${day.a.map(a=>`<i class="${cls(a)}"></i>`).join("")}</div><p class="sent" id="sentSt" role="status"></p></div>
+  $("stage").innerHTML=`<div class="card${day.s>=500?" pro":""}"><p class="chip">KUIS #${day.n} · AKHIR LARI</p>${day.s>=500?`<p class="probadge">🏆 THE PROFESSOR</p>`:""}<p class="ending">${esc(END_TXT[e])}</p><div class="big">${day.s}<span> / 600</span></div><p class="dsub">GELAR HARI INI</p><p class="ending" style="margin:4px 0 6px">${t[1]}</p><p class="lead">${t[3]}</p><div class="sqs" aria-label="Ringkasan enam jawaban">${day.a.map(a=>`<i class="${cls(a)}"></i>`).join("")}</div><p class="sent" id="sentSt" role="status"></p></div>
 ${online()&&prof?`<button class="pbtn red" id="lbBtn" type="button" aria-expanded="${lbOpen}" aria-controls="lb">🏆 Klasemen minggu ini</button><div class="card lb" id="lb" ${lbOpen?"":"hidden"}></div>`:""}
 <div class="btn2"><button class="pbtn" id="copy" type="button">Salin hasil</button><button class="pbtn soft" type="button" data-dlg="stats">Statistik</button></div>
 <p class="copied" id="copied" role="status"></p>
@@ -910,7 +957,8 @@ function tick(){
 function render(){
   if(view!=="q")clearInterval(qTimer);
   if(day.a.length>=6&&view!=="fb")view="done";
-  document.body.classList.toggle("compact",view==="q");
+  const cq=view==="q"&&day.q&&day.q[day.a.length];
+  document.body.classList.toggle("compact",!!cq&&cq.t!=="m");
   if(view==="fb")renderFb();else if(view==="done")renderDone();else if(view==="q")renderQ();else renderHome();
   track();renderAdmin();
 }
@@ -929,7 +977,7 @@ function openDlg(kind){
   const d=$("dlg"),B=$("dlgB");
   if(kind==="help"){
     $("dlgT").textContent="CARA MAIN";
-    B.innerHTML=`<ol class="steps"><li><span>Setiap hari ada <b>6 soal</b> yang sama untuk semua pemain. Soal baru muncul tengah malam.</span></li><li><span>Setiap soal punya waktu <b>25 detik</b> dan satu kali jawab. Waktu habis berarti 0 poin.</span></li><li><span><b>Tebak tepat:</b> benar 100 poin, salah 0. Nama belakang saja sudah cukup.</span></li><li><span><b>Tebak statistik:</b> sebut satu nama dari lima besar. Peringkat 1 = 100, 2 = 80, 3 = 60, 4 = 40, 5 = 20.</span></li><li><span>Poin jadi jarak lari. Jawaban 100 poin dibayar dengan <b>Roulette</b>, 60–80 poin dengan <b>Elastico</b>, dan 20–40 poin dengan <b>Nutmeg</b> melewati bek lawan.</span></li><li><span>Suasana stadion makin meriah setiap skor lewat <b>101, 201, 301, 401, dan 501</b>. Lewat 501, stadion berpesta.</span></li><li><span>Tempat si Nomor 10 berhenti menentukan akhir larinya dan gelarmu.</span></li></ol><p class="dsub">AKHIR LARI DAN GELAR</p>${ladderHTML()}`;
+    B.innerHTML=`<ol class="steps"><li><span>Setiap hari ada <b>6 soal</b> yang sama untuk semua pemain. Soal baru muncul tengah malam.</span></li><li><span>Komposisinya: <b>2 tebak tepat, 2 statistik, 2 pilihan ganda</b>. Setiap soal hanya bisa dijawab sekali, dan waktu habis berarti 0 poin.</span></li><li><span><b>Tebak tepat</b> (25 detik): benar 100 poin, salah 0. Nama belakang saja sudah cukup.</span></li><li><span><b>Tebak statistik</b> (25 detik): sebut satu nama dari lima besar. Peringkat 1 = 100, 2 = 80, 3 = 60, 4 = 40, 5 = 20. Nama depan atau belakang saja sudah cukup.</span></li><li><span><b>Pilihan ganda</b> (15 detik): ketuk satu dari empat pilihan. Benar 100 poin, salah 0.</span></li><li><span>Poin jadi jarak lari. Jawaban 100 poin dibayar dengan <b>Roulette</b>, 60–80 poin dengan <b>Elastico</b>, dan 20–40 poin dengan <b>Nutmeg</b> melewati bek lawan.</span></li><li><span>Suasana stadion makin meriah setiap skor lewat <b>101, 201, 301, 401, dan 501</b>. Lewat 501, stadion berpesta.</span></li><li><span>Tempat si Nomor 10 berhenti menentukan akhir larinya dan gelarmu.</span></li></ol><p class="dsub">AKHIR LARI DAN GELAR</p>${ladderHTML()}`;
   }else if(kind==="titles"){
     $("dlgT").textContent="GELAR HARIAN";
     B.innerHTML=`<p>Skor maksimal 600 poin (6 soal × 100 poin).</p>${ladderHTML()}`;
@@ -963,7 +1011,7 @@ function init(){
   if(d.a.length>=6&&typeof d.s!=="number"){d.s=d.a.reduce((x,y)=>x+(y.p||0),0);dirty=true}
   if(dirty)save();
   day=d;fb=null;
-  if(day.a.length>=6){view="done";scene.place(0);scene.finish(day.s,()=>pop("GOL!","The Professor"));setVibe(scene.tierOf(day.s))}
+  if(day.a.length>=6){view="done";scene.place(0);scene.finish(day.s,()=>celebrate(false));setVibe(scene.tierOf(day.s))}
   else{scene.place(total());setVibe(scene.tierOf(total()));view=day.q&&day.cur&&day.cur.i===day.a.length?"q":"home"}
   render();
 }
@@ -1292,16 +1340,17 @@ init();
 setInterval(tick,1000);
 onlineInit();
 /* Di luar Claude (mis. GitHub Pages): bank soal dibaca dari soal.json di folder yang sama */
+/* soal.json = jadwal harian (soal bertanggal); bank-soal.json = bank soal acak per tipe */
+const idOk=x=>typeof x.id==="string"&&/^[\w.-]{1,60}$/.test(x.id)?x.id:"f"+fnv(String(x.q));
+const cleanAll=(arr,t)=>(Array.isArray(arr)?arr:[]).map(x=>x&&typeof x==="object"?clean(idOk(x),t?{...x,t}:x):null).filter(Boolean);
+async function getJSON(u){try{const r=await fetch(u,{cache:"no-store"});return r.ok?await r.json():null}catch(e){return null}}
 async function loadFile(){
-  try{
-    const r=await fetch("soal.json",{cache:"no-store"});
-    if(r.ok){
-      const d=await r.json();
-      if(d&&Array.isArray(d.soal))bank=d.soal.map(x=>x&&typeof x==="object"?clean(typeof x.id==="string"&&/^[\w.-]{1,60}$/.test(x.id)?x.id:"f"+fnv(String(x.q)),x):null).filter(Boolean);
-      useSamples=!(d&&d.contoh===false);
-      updateNames();
-    }
-  }catch(e){}
+  const[j,b]=await Promise.all([getJSON("soal.json"),getJSON("bank-soal.json")]);
+  const jad=j?cleanAll(j.soal):[];
+  const bk=b?[...cleanAll(b.tepat,"e"),...cleanAll(b.statistik,"s"),...cleanAll(b.pilihan_ganda,"m"),...cleanAll(b.soal)].map(q=>({...q,tgl:q.tgl||""})):[];
+  bank=[...jad,...bk];
+  useSamples=!bk.length&&!(j&&j.contoh===false);
+  updateNames();
   setReady();
 }
 /* Di Claude: bank soal bersama (soal/*) dan pengaturan (config/umum) */
