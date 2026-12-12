@@ -1,0 +1,240 @@
+/* =====================================================================
+   css/akun.css — gaya akun & klasemen
+   ---------------------------------------------------------------------
+   Isi       : kotak login, pilihan posisi, chip profil di header, klasemen mingguan.
+   KONEKTOR  : memakai variabel dari dasar.css. Kelas di sini dipasang oleh js/online.js (renderLogin, profChip, openProfile, loadLB).
+   ===================================================================== */
+/* ---------- Login, chip profil, klasemen ---------- */
+.ib.prof {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 42vw;
+  font: 12px var(--px);
+}
+.ib.prof span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+i.pos {
+  font: 11px/1 var(--px);
+  font-style: normal;
+  background: var(--ink);
+  color: var(--card);
+  padding: 4px 5px;
+  flex: none;
+}
+.login {
+  display: grid;
+  gap: 12px;
+}
+.login .h1 {
+  margin: 0;
+}
+.lbl2 {
+  font-weight: 700;
+  margin: 0 0 6px;
+  display: block;
+}
+.hint {
+  font-size: 14px;
+  color: var(--mut);
+  margin: 6px 0 0;
+}
+.seg2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 3px solid var(--edge);
+}
+.seg2 label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 6px 8px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.2;
+  cursor: pointer;
+  background: var(--card);
+}
+.seg2 label + label {
+  border-left: 3px solid var(--edge);
+}
+.seg2 input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.seg2 label:has(input:checked) {
+  background: var(--yel);
+  color: #2a1f16;
+}
+.seg2 label:has(input:focus-visible) {
+  outline: 3px solid var(--blue);
+  outline-offset: -6px;
+}
+.gname {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 3px solid var(--edge);
+  background: var(--soft);
+  padding: 8px 8px 8px 12px;
+}
+.gname b {
+  font: 17px var(--px);
+  overflow-wrap: anywhere;
+}
+.posg {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.pc {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border: 3px solid var(--edge);
+  background: var(--card);
+  cursor: pointer;
+  text-align: center;
+}
+.pc input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.pc b {
+  font: 17px/1.1 var(--px);
+}
+.pc span {
+  font-size: 11px;
+  line-height: 1.15;
+  color: var(--mut);
+}
+.pc:has(input:checked) {
+  background: var(--yel);
+  color: #2a1f16;
+  box-shadow: 3px 3px 0 var(--edge);
+}
+.pc:has(input:checked) span {
+  color: #2a1f16;
+}
+.pc:has(input:focus-visible) {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.ast {
+  min-height: 1.4em;
+  margin: 0;
+  font-weight: 700;
+}
+.ast.bad {
+  color: light-dark(#a3162b, #ff8a98);
+}
+.ast.good {
+  color: light-dark(#11673a, #7fe0a6);
+}
+.sent {
+  margin: 12px 0 0;
+  font-size: 15px;
+  color: var(--mut);
+}
+.sent.ok {
+  color: light-dark(#11673a, #7fe0a6);
+  font-weight: 700;
+}
+.lb {
+  display: grid;
+  gap: 10px;
+}
+.lb .chip {
+  margin: 0;
+}
+.lbl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 3px solid var(--edge);
+}
+.lbl li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 4px;
+  border-bottom: 2px dashed color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.lbl li.me {
+  background: color-mix(in srgb, var(--yel) 45%, transparent);
+}
+.lbl li.gap {
+  display: block;
+  text-align: center;
+  padding: 2px;
+  color: var(--mut);
+  border-bottom: 2px dashed color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.lbl .rk {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--edge);
+  font: 13px var(--px);
+  background: var(--card);
+}
+.lbl .rk.m1 {
+  background: #ffc933;
+  color: #2a1f16;
+}
+.lbl .rk.m2 {
+  background: #cfd6dc;
+  color: #2a1f16;
+}
+.lbl .rk.m3 {
+  background: #d99a62;
+  color: #2a1f16;
+}
+.lbl .nm {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.lbl .nm b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.lbl .nm em {
+  font: 10px var(--px);
+  font-style: normal;
+  background: var(--red);
+  color: #fff;
+  padding: 3px 5px;
+}
+.lbl .pt {
+  font: 16px var(--px);
+  text-align: right;
+  white-space: nowrap;
+}
+.lbl .pt small {
+  display: block;
+  font: 500 12px var(--tx);
+  color: var(--mut);
+  margin-top: 2px;
+}

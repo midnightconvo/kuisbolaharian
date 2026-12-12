@@ -9,7 +9,7 @@ Kuis sepak bola harian bergaya game piksel, dibuat untuk layar HP dalam posisi p
 - **Pilihan ganda** (15 detik): pemain mengetuk satu dari empat pilihan. Benar 100 poin, salah 0.
 - Poin menjadi jarak lari si Nomor 10. Jawaban 100 poin dibayar dengan **Roulette**, 60–80 poin dengan **Elastico**, dan 20–40 poin dengan **Nutmeg** melewati bek lawan.
 - Suasana stadion makin meriah setiap skor melewati 101, 201, 301, 401, dan 501: dari tribun sepi, bendera dan spanduk, flare, tifo, sampai kembang api dan konfeti.
-- Tempat si Nomor 10 berhenti menentukan akhir lari dan gelar harian pemain. Pemain yang meraih **The Professor** (skor 500 ke atas) disambut pesta stadion: kembang api beruntun, konfeti emas, ombak penonton, dan kilatan kamera.
+- Tempat si Nomor 10 berhenti menentukan akhir lari dan gelar harian pemain. Begitu skor menembus 500 (**The Professor**), muncul layar perayaan trofi dan si Nomor 10 memakai topi toga serta kacamata profesor. Saat bola masuk gawang, stadion berpesta: kembang api beruntun, konfeti emas, ombak penonton, dan kilatan kamera.
 
 | Skor | Gelar | Akhir lari |
 |---|---|---|
@@ -108,4 +108,42 @@ Hal yang perlu diperhatikan:
 ## Catatan
 
 - Statistik pribadi (riwayat dan sebaran gelar) tetap tersimpan di browser masing-masing pemain.
-- Panel admin hanya berfungsi di versi yang dibuka di Claude. Di GitHub Pages, soal diatur lewat `soal.json` dan `bank-soal.json`.
+- Versi GitHub tidak punya panel admin. Soal dikelola lewat `soal.json` dan `bank-soal.json`.
+
+## Struktur kode
+
+```
+kuisbolaharian/
+├── index.html            ← kerangka halaman (HTML) + urutan memuat css & js
+├── css/
+│   ├── dasar.css         ← warna, font, tata letak, header, lapangan, tombol, dialog
+│   ├── permainan.css     ← layar soal, pilihan ganda, umpan balik, hasil, perayaan Professor
+│   └── akun.css          ← login, chip profil, klasemen
+├── js/                   ← dimuat berurutan 1 → 6
+│   ├── cadangan.js       ← 1. soal cadangan (dipakai kalau bank-soal.json gagal dimuat)
+│   ├── aturan.js         ← 2. poin, gelar, waktu WIB, pencocokan jawaban, pemilihan 6 soal harian
+│   ├── lapangan.js       ← 3. animasi piksel: pemain, skill, suasana stadion, pesta & topi Professor
+│   ├── permainan.js      ← 4. alur layar: awal → soal → umpan balik → hasil, timer, dialog
+│   ├── online.js         ← 5. koneksi Supabase: login, kirim skor, klasemen
+│   └── mulai.js          ← 6. memuat soal.json & bank-soal.json lalu menyalakan semuanya
+├── soal.json             ← jadwal harian
+├── bank-soal.json        ← bank soal
+└── supabase/setup.sql    ← backend: tabel, aturan akses, fungsi klasemen
+```
+
+**Cara membaca konektor antarfile**
+
+- Setiap file diawali kotak keterangan berisi **isi** file, **KONEKTOR — memakai dari file lain**, dan **KONEKTOR — dipakai oleh file lain**.
+- Di dalam kode, titik sambungan penting ditandai komentar `/* ⇄ KONEKTOR: ... */`, misalnya fungsi yang dipanggil dari file lain.
+- Di `index.html`, setiap elemen ber-`id` diberi keterangan file js mana yang memakainya. Jangan ganti `id` tanpa mengganti juga di file js tersebut.
+- Semua nama tingkat atas di `js/` bersifat global, jadi urutan `<script>` di `index.html` penting: file di bawah memakai nama yang dibuat file di atasnya.
+
+**Alur singkat saat halaman dibuka**
+
+1. `mulai.js` memanggil `init()` di `permainan.js`, yang menaruh si Nomor 10 lewat `scene.place()` di `lapangan.js`.
+2. `mulai.js` memuat `soal.json` dan `bank-soal.json`, mengisi `bank` di `aturan.js`, lalu memanggil `setReady()`.
+3. `onlineInit()` di `online.js` memeriksa akun Supabase. Kalau pemain belum masuk, `permainan.js` menampilkan kotak login dari `online.js`.
+4. Setiap jawaban diproses `answer()` di `permainan.js`: skor dihitung dengan `aturan.js`, pemain berlari lewat `scene.runTo()`, dan pada soal keenam skor dikirim lewat `queueScore()` di `online.js`.
+
+**Ingat:** setiap kali mengubah file di `css/` atau `js/`, naikkan nomor versi `?v=…` di `index.html` (misalnya dari `?v=8` ke `?v=9`) supaya HP pemain memuat versi terbaru, bukan versi lama yang tersimpan di browser.
+

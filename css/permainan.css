@@ -1,0 +1,415 @@
+/* =====================================================================
+   css/permainan.css — gaya layar permainan
+   ---------------------------------------------------------------------
+   Isi       : layar soal, timer, pilihan ganda, umpan balik, hasil, kartu & layar perayaan The Professor.
+   KONEKTOR  : memakai variabel dari dasar.css. Kelas di sini dipasang oleh js/permainan.js (renderQ, renderFb, renderDone, professorUnlocked).
+   ===================================================================== */
+
+/* ---------- Layar soal: kepala, timer, kolom jawaban ---------- */
+.qhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font: 13px var(--px);
+}
+.mini6 {
+  display: flex;
+  gap: 4px;
+}
+.mini6 i {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--edge);
+  background: var(--card);
+}
+.mini6 i.c {
+  background: var(--soft);
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+.mini6 i.g,
+.sqs i.g {
+  background: var(--grn);
+}
+.mini6 i.y,
+.sqs i.y {
+  background: var(--yel);
+}
+.mini6 i.o,
+.sqs i.o {
+  background: var(--org);
+}
+.mini6 i.x,
+.sqs i.x {
+  background: light-dark(#4a4038, #57506a);
+}
+.timer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tbar {
+  flex: 1;
+  height: 16px;
+  border: 3px solid var(--edge);
+  background: var(--soft);
+}
+.tfill {
+  height: 100%;
+  width: 100%;
+  background: var(--grn);
+}
+.tfill.o {
+  background: var(--org);
+}
+.tfill.r {
+  background: var(--red);
+}
+.tsec {
+  font: 17px var(--px);
+  min-width: 2.2em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.qt {
+  font: 700 22px/1.3 var(--tx);
+}
+.af {
+  display: grid;
+  gap: 12px;
+}
+.ans {
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 14px;
+  border: 3px solid var(--edge);
+  border-radius: 0;
+  background: var(--card);
+  color: var(--ink);
+  font: 600 19px var(--tx);
+  box-shadow: inset 3px 3px 0 color-mix(in srgb, var(--edge) 15%, transparent);
+}
+.ans::placeholder {
+  color: var(--mut);
+}
+
+/* ---------- Umpan balik setelah menjawab ---------- */
+.verdict {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px;
+  border: 3px solid var(--edge);
+  box-shadow: 5px 5px 0 var(--edge);
+  font: 18px/1.3 var(--px);
+}
+.verdict.g {
+  background: var(--grn);
+  color: #fff;
+}
+.verdict.y {
+  background: var(--yel);
+  color: #2a1f16;
+}
+.verdict.o {
+  background: var(--org);
+  color: #2a1f16;
+}
+.verdict.x {
+  background: light-dark(#4a4038, #57506a);
+  color: #fff;
+}
+.verdict b {
+  font-weight: 400;
+  white-space: nowrap;
+}
+.yours {
+  margin: 10px 0 0;
+  color: var(--mut);
+  font-size: 15px;
+}
+.top5 {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  border-top: 3px solid var(--edge);
+}
+.top5 li {
+  display: grid;
+  grid-template-columns: 1.6em minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 6px;
+  border-bottom: 2px dashed color-mix(in srgb, var(--ink) 30%, transparent);
+  font-size: 16px;
+}
+.top5 .rk {
+  font: 14px var(--px);
+}
+.top5 .v {
+  font-size: 14px;
+  color: var(--mut);
+  white-space: nowrap;
+  text-align: right;
+}
+.top5 .v em {
+  display: block;
+  font: 11px var(--px);
+  font-style: normal;
+  color: var(--ink);
+}
+.top5 li.me {
+  background: color-mix(in srgb, var(--yel) 45%, transparent);
+}
+
+/* ---------- Layar hasil: skor, gelar, rekap, hitung mundur ---------- */
+.big {
+  font: 46px/1 var(--px);
+  margin: 6px 0 10px;
+}
+.big span {
+  font-size: 14px;
+  color: var(--mut);
+}
+.ending {
+  font: 700 24px/1.15 var(--tx);
+  margin-bottom: 6px;
+}
+.sqs {
+  display: flex;
+  gap: 6px;
+  margin: 12px 0 0;
+}
+.sqs i {
+  width: 26px;
+  height: 26px;
+  border: 3px solid var(--edge);
+}
+.btn2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+.btn2 .pbtn {
+  font-size: 11px;
+  min-height: 52px;
+  padding: 10px;
+}
+.copied {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: 15px;
+  color: var(--mut);
+  text-align: center;
+}
+.recap {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.recap li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 2px dashed color-mix(in srgb, var(--ink) 30%, transparent);
+  font-size: 15px;
+  line-height: 1.3;
+}
+.recap b {
+  font: 13px var(--px);
+  white-space: nowrap;
+  padding-top: 3px;
+}
+.cd {
+  font: 13px/1.6 var(--px);
+  text-align: center;
+  color: var(--mut);
+  margin: 0;
+}
+.cd span {
+  color: var(--ink);
+}
+
+/* ---------- Pilihan ganda: 4 tombol & hasilnya ---------- */
+.opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 68px;
+  padding: 10px;
+  border: 3px solid var(--edge);
+  background: var(--card);
+  box-shadow: 4px 4px 0 var(--edge);
+  font: 700 16px/1.25 var(--tx);
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+}
+.opt i,
+.optres i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--edge);
+  background: var(--yel);
+  color: #2a1f16;
+  font: 13px var(--px);
+  font-style: normal;
+}
+.opt span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.opt:active,
+.opt.pick {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--edge);
+  background: var(--soft);
+}
+.optres {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.optres li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 2px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  font-size: 16px;
+}
+.optres li span {
+  flex: 1;
+  min-width: 0;
+}
+.optres li b {
+  font: 10px var(--px);
+  white-space: nowrap;
+}
+.optres li.ok {
+  border: 3px solid var(--edge);
+  background: var(--grn);
+  color: #fff;
+}
+.optres li.bad {
+  border: 3px solid var(--edge);
+  background: light-dark(#4a4038, #57506a);
+  color: #fff;
+}
+/* ---------- Kartu hasil The Professor ---------- */
+.card.pro {
+  border-color: #a8740a;
+  box-shadow: 5px 5px 0 #a8740a;
+  background: color-mix(in srgb, #ffc933 20%, var(--card));
+}
+.probadge {
+  display: inline-block;
+  margin: 0 0 10px 8px;
+  padding: 5px 8px;
+  border: 2px solid var(--edge);
+  background: #ffc933;
+  color: #2a1f16;
+  font: 12px/1.4 var(--px);
+  animation: shine 1.2s steps(2) infinite;
+}
+@keyframes shine {
+  50% {
+    background: #fff3b0;
+  }
+}
+
+/* ---------- Layar perayaan saat skor menembus 500 (#proFx di index.html, dibuka js/permainan.js) ---------- */
+.profx {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: rgba(16, 10, 4, 0.84);
+  overflow: hidden;
+  cursor: pointer;
+}
+.profx .rays {
+  position: absolute;
+  width: 170vmax;
+  height: 170vmax;
+  background: repeating-conic-gradient(rgba(255, 201, 51, 0.26) 0 10deg, transparent 10deg 20deg);
+  animation: proSpin 9s linear infinite;
+}
+.profx .box {
+  position: relative;
+  text-align: center;
+  color: #fff;
+  padding: 20px;
+  max-width: 340px;
+  animation: proIn 0.5s steps(5) both;
+}
+.profx svg {
+  display: block;
+  margin: 0 auto;
+  animation: proBob 1s steps(2) infinite;
+}
+.profx h2 {
+  font: 30px/1.1 var(--px);
+  color: #ffc933;
+  text-shadow: 3px 3px 0 #2a1f16;
+  margin: 12px 0 8px;
+}
+.profx p {
+  margin: 0;
+  font-weight: 700;
+  font-size: 17px;
+}
+.profx small {
+  display: block;
+  margin-top: 16px;
+  font: 11px var(--px);
+  opacity: 0.8;
+}
+.profx i.cf {
+  position: absolute;
+  top: -12px;
+  width: 8px;
+  height: 8px;
+  animation-name: proFall;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@keyframes proSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes proIn {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes proBob {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes proFall {
+  to {
+    transform: translateY(110vh) rotate(540deg);
+  }
+}
