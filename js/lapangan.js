@@ -13,7 +13,8 @@
      • permainan.js → scene.place(skor)        taruh pemain tanpa animasi
                       scene.runTo(skor, opsi)  lari + skill; opsi.onMove,
                                                opsi.onArrive (callback)
-                      scene.finish(skor, cb)   akhir lari; cb saat GOL
+                      scene.finish(skor, cb, saatAkhir)  akhir lari; cb saat GOL;
+                                               saatAkhir("tendang"/"kena") untuk suara
                       scene.setPro(on, efek)   pasang topi toga Professor
                       scene.tierOf(skor)       tingkat suasana 0–5
                       scene.END(skor)          jenis akhir lari
@@ -62,7 +63,11 @@ const scene = (() => {
     lastT = 0,
     lastDraw = 0,
     fired = false,
-    onGoal = null;
+    onGoal = null,
+    onEnd = null,
+    endEv = 0;
+  /* Detik (sejak akhir lari dimulai) saat bola kena sasaran, per jenis akhir lari */
+  const HIT_AT = { gol: 0.9, tiang: 0.75, tribun: 0.35, merah: 1, tengah: 0.6, terowongan: 0.6 };
   let tier = 0,
     pendTier = null,
     mv = null,
@@ -896,6 +901,17 @@ const scene = (() => {
       else endT += dt;
       if (RM.matches) endT = Math.max(endT, 3);
     }
+    /* ⇄ KONEKTOR: kabari permainan.js (untuk suara.js) saat menendang dan saat bola kena */
+    if (end && endT >= 0 && onEnd) {
+      if (endEv < 1 && endT >= 0.2) {
+        endEv = 1;
+        if (end === "gol" || end === "tiang" || end === "tribun") onEnd("tendang");
+      }
+      if (endEv < 2 && endT >= HIT_AT[end]) {
+        endEv = 2;
+        onEnd("kena");
+      }
+    }
     if (end === "gol" && endT > 0.9 && !fired) {
       fired = true;
       if (party) {
@@ -1053,6 +1069,7 @@ const scene = (() => {
       pendTier = null;
       arrivedFired = true;
       cbs = {};
+      onEnd = null;
       party = false;
       partyT = -1;
       capOn = false;
@@ -1093,13 +1110,15 @@ const scene = (() => {
       arrivedFired = false;
       pendTier = tierOf(s);
     },
-    finish(s, cb) {
+    finish(s, cb, saatAkhir) {
       tx = Math.max(px, xOf(s));
       end = END(s);
       endT = -1;
       fired = false;
       parts = [];
       onGoal = cb || null;
+      onEnd = saatAkhir || null;
+      endEv = 0;
       party = s >= 500;
       partyT = -1;
       if (pendTier == null) tier = tierOf(s);

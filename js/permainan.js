@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/permainan.js — alur permainan (urutan muat: 4)
+   js/permainan.js — alur permainan (urutan muat: 5)
    ---------------------------------------------------------------------
    Isi    : menyimpan progres harian di HP, menyusun layar (awal → soal →
             umpan balik → hasil), timer, skor, gelar, dialog (cara main,
@@ -16,6 +16,9 @@
      • online.js    → prof, authState, cdnFail, lbOpen, online(), needLogin(),
                       renderLogin(), queueScore(), sentLine(), loadLB(),
                       openProfile()
+     • suara.js     → suara.main(...) efek suara 8-bit (tendang, sorakan,
+                      dribble, detik terakhir, naik suasana, akhir lari,
+                      The Professor)
 
    KONEKTOR — dipakai oleh file lain:
      • online.js    → $, store, save, today, day, view, render
@@ -82,10 +85,13 @@ function verdict(it, a) {
     ? [["GOLAZO!", "TAJAM!", "LUMAYAN", "TIPIS", "NYARIS"][a.r - 1], a.r === 1 ? "g" : a.r <= 3 ? "y" : "o"]
     : ["MELESET", "x"];
 }
+/* Tulisan besar di atas lapangan, antre 0,9 detik per tulisan.
+   bunyi (opsional) dimainkan tepat saat tulisannya muncul.
+   ⇄ KONEKTOR: bunyi biasanya memanggil suara.main(...) dari suara.js */
 const popQ = [];
 let popBusy = false;
-function pop(main, sub) {
-  popQ.push([main, sub]);
+function pop(main, sub, bunyi) {
+  popQ.push([main, sub, bunyi]);
   if (!popBusy) nextPop();
 }
 function nextPop() {
@@ -100,6 +106,7 @@ function nextPop() {
   el.classList.remove("on");
   void el.offsetWidth;
   el.classList.add("on");
+  if (it[2]) it[2]();
   setTimeout(nextPop, 900);
 }
 const VIBE = ["SEPI", "HANGAT", "RAMAI", "MEMANAS", "BERGEMURUH", "PESTA!"];
@@ -138,6 +145,7 @@ function professorUnlocked() {
     fx.appendChild(c);
   }
   fx.hidden = false;
+  suara.main("professor");
   if (navigator.vibrate)
     try {
       navigator.vibrate([60, 40, 60, 40, 160]);
@@ -267,7 +275,9 @@ ${body}
       .querySelectorAll(".opt")
       .forEach((b) =>
         b.addEventListener("click", () => {
+          if (view !== "q") return;
           b.classList.add("pick");
+          suara.main("tendang");
           answer(b.dataset.o, false);
         }),
       );
@@ -275,14 +285,17 @@ ${body}
     $("f").addEventListener("submit", (e) => {
       e.preventDefault();
       const v = $("ans").value.trim();
-      if (v) answer(v, false);
-      else $("ans").focus();
+      if (v) {
+        suara.main("tendang");
+        answer(v, false);
+      } else $("ans").focus();
     });
   $("skip").addEventListener("click", () => answer("", false));
   startTimer();
 }
 function startTimer() {
   clearInterval(qTimer);
+  let detikTerakhir = null;
   const upd = () => {
     if (view !== "q" || !day.cur) {
       clearInterval(qTimer);
@@ -301,7 +314,13 @@ function startTimer() {
     if (!tf) return;
     tf.style.width = (Math.ceil(f * 25) / 25) * 100 + "%";
     tf.className = "tfill" + (f < 0.25 ? " r" : f < 0.5 ? " o" : "");
-    ts.textContent = Math.ceil(left / 1000);
+    const sisa = Math.ceil(left / 1000);
+    ts.textContent = sisa;
+    /* ⇄ KONEKTOR: detak 5 detik terakhir dari suara.js */
+    if (sisa <= 5 && sisa !== detikTerakhir) {
+      detikTerakhir = sisa;
+      suara.main("detik", sisa);
+    }
   };
   upd();
   qTimer = setInterval(upd, 200);
@@ -342,14 +361,18 @@ function answer(g, to) {
   render();
   if (day.a.length === 6) queueScore();
   const v = verdict(it, rec);
-  pop(p ? "+" + p : v[0], p ? v[0] : "");
+  /* ⇄ KONEKTOR: suara.js — sorakan kalau dapat poin, "huuu" kalau meleset */
+  pop(p ? "+" + p : v[0], p ? v[0] : "", () => suara.main(p ? "benar" : "salah", p));
   const vibeBefore = vibeT;
   const crossed = before < 500 && total() >= 500;
   scene.runTo(total(), {
     move: moveFor(p),
-    onMove: (name) => pop(name, "skill"),
+    /* tulisan dribble (ROULETTE!/ELASTICO!/NUTMEG!) + suaranya */
+    onMove: (name) => pop(name, "skill", () => suara.main("dribble", name)),
     onArrive: (t) => {
-      if (t > vibeBefore && VIBE_UP[t]) pop(VIBE_UP[t][0], VIBE_UP[t][1]);
+      /* Saat The Professor terbuka, fanfare-nya sudah membawa sorakan sendiri */
+      if (t > vibeBefore && VIBE_UP[t])
+        pop(VIBE_UP[t][0], VIBE_UP[t][1], crossed ? null : () => suara.main("naik", t));
       setVibe(t);
       if (crossed) professorUnlocked();
     },
@@ -387,7 +410,13 @@ function renderFb() {
     if (last) {
       view = "done";
       render();
-      scene.finish(day.s, () => celebrate(true));
+      /* ⇄ KONEKTOR: lapangan.js mengabarkan saat menendang dan saat bola kena → suara.js */
+      const e = scene.END(day.s);
+      scene.finish(
+        day.s,
+        () => celebrate(true),
+        (tahap) => suara.main("akhir", e, tahap),
+      );
       window.scrollTo(0, 0);
     } else beginQ();
   });
@@ -491,7 +520,7 @@ function openDlg(kind) {
     B = $("dlgB");
   if (kind === "help") {
     $("dlgT").textContent = "CARA MAIN";
-    B.innerHTML = `<ol class="steps"><li><span>Setiap hari ada <b>6 soal</b> yang sama untuk semua pemain. Soal baru muncul tengah malam.</span></li><li><span>Komposisinya: <b>2 tebak tepat, 2 statistik, 2 pilihan ganda</b>. Setiap soal hanya bisa dijawab sekali, dan waktu habis berarti 0 poin.</span></li><li><span><b>Tebak tepat</b> (25 detik): benar 100 poin, salah 0. Nama belakang saja sudah cukup.</span></li><li><span><b>Tebak statistik</b> (25 detik): sebut satu nama dari lima besar. Peringkat 1 = 100, 2 = 80, 3 = 60, 4 = 40, 5 = 20. Nama depan atau belakang saja sudah cukup.</span></li><li><span><b>Pilihan ganda</b> (15 detik): ketuk satu dari empat pilihan. Benar 100 poin, salah 0.</span></li><li><span>Poin jadi jarak lari. Jawaban 100 poin dibayar dengan <b>Roulette</b>, 60–80 poin dengan <b>Elastico</b>, dan 20–40 poin dengan <b>Nutmeg</b> melewati bek lawan.</span></li><li><span>Suasana stadion makin meriah setiap skor lewat <b>101, 201, 301, 401, dan 501</b>. Lewat 501, stadion berpesta.</span></li><li><span>Tempat si Nomor 10 berhenti menentukan akhir larinya dan gelarmu.</span></li></ol><p class="dsub">AKHIR LARI DAN GELAR</p>${ladderHTML()}`;
+    B.innerHTML = `<ol class="steps"><li><span>Setiap hari ada <b>6 soal</b> yang sama untuk semua pemain. Soal baru muncul tengah malam.</span></li><li><span>Komposisinya: <b>2 tebak tepat, 2 statistik, 2 pilihan ganda</b>. Setiap soal hanya bisa dijawab sekali, dan waktu habis berarti 0 poin.</span></li><li><span><b>Tebak tepat</b> (25 detik): benar 100 poin, salah 0. Nama belakang saja sudah cukup.</span></li><li><span><b>Tebak statistik</b> (25 detik): sebut satu nama dari lima besar. Peringkat 1 = 100, 2 = 80, 3 = 60, 4 = 40, 5 = 20. Nama depan atau belakang saja sudah cukup.</span></li><li><span><b>Pilihan ganda</b> (15 detik): ketuk satu dari empat pilihan. Benar 100 poin, salah 0.</span></li><li><span>Poin jadi jarak lari. Jawaban 100 poin dibayar dengan <b>Roulette</b>, 60–80 poin dengan <b>Elastico</b>, dan 20–40 poin dengan <b>Nutmeg</b> melewati bek lawan.</span></li><li><span>Suasana stadion makin meriah setiap skor lewat <b>101, 201, 301, 401, dan 501</b>. Lewat 501, stadion berpesta.</span></li><li><span>Tempat si Nomor 10 berhenti menentukan akhir larinya dan gelarmu.</span></li><li><span>Game ini bersuara. Ketuk tombol speaker di pojok kanan atas untuk mematikan atau menyalakannya.</span></li></ol><p class="dsub">AKHIR LARI DAN GELAR</p>${ladderHTML()}`;
   } else if (kind === "titles") {
     $("dlgT").textContent = "GELAR HARIAN";
     B.innerHTML = `<p>Skor maksimal 600 poin (6 soal × 100 poin).</p>${ladderHTML()}`;

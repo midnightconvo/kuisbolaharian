@@ -10,6 +10,7 @@ Kuis sepak bola harian bergaya game piksel, dibuat untuk layar HP dalam posisi p
 - Poin menjadi jarak lari si Nomor 10. Jawaban 100 poin dibayar dengan **Roulette**, 60–80 poin dengan **Elastico**, dan 20–40 poin dengan **Nutmeg** melewati bek lawan.
 - Suasana stadion makin meriah setiap skor melewati 101, 201, 301, 401, dan 501: dari tribun sepi, bendera dan spanduk, flare, tifo, sampai kembang api dan konfeti.
 - Tempat si Nomor 10 berhenti menentukan akhir lari dan gelar harian pemain. Begitu skor menembus 500 (**The Professor**), muncul layar perayaan trofi dan si Nomor 10 memakai topi toga serta kacamata profesor. Saat bola masuk gawang, stadion berpesta: kembang api beruntun, konfeti emas, ombak penonton, dan kilatan kamera.
+- **Efek suara 8-bit**, dibuat langsung oleh kode tanpa file rekaman: tendangan saat menekan **Tendang** atau mengetuk pilihan ganda, sorakan penonton saat jawaban dapat poin (makin besar poinnya makin ramai), bunyi dribble saat tulisan ROULETTE!/ELASTICO!/NUTMEG! muncul, detak 5 detik terakhir, sorakan saat suasana stadion naik, fanfare The Professor, dan suara akhir lari (gol, kena tiang, ke tribun, kartu merah). Suara menyala dari awal; tombol speaker di header mematikan atau menyalakannya, dan pilihannya diingat.
 
 | Skor | Gelar | Akhir lari |
 |---|---|---|
@@ -119,13 +120,14 @@ kuisbolaharian/
 │   ├── dasar.css         ← warna, font, tata letak, header, lapangan, tombol, dialog
 │   ├── permainan.css     ← layar soal, pilihan ganda, umpan balik, hasil, perayaan Professor
 │   └── akun.css          ← login, chip profil, klasemen
-├── js/                   ← dimuat berurutan 1 → 6
+├── js/                   ← dimuat berurutan 1 → 7
 │   ├── cadangan.js       ← 1. soal cadangan (dipakai kalau bank-soal.json gagal dimuat)
 │   ├── aturan.js         ← 2. poin, gelar, waktu WIB, pencocokan jawaban, pemilihan 6 soal harian
 │   ├── lapangan.js       ← 3. animasi piksel: pemain, skill, suasana stadion, pesta & topi Professor
-│   ├── permainan.js      ← 4. alur layar: awal → soal → umpan balik → hasil, timer, dialog
-│   ├── online.js         ← 5. koneksi Supabase: login, kirim skor, klasemen
-│   └── mulai.js          ← 6. memuat soal.json & bank-soal.json lalu menyalakan semuanya
+│   ├── suara.js          ← 4. efek suara 8-bit (Web Audio) + tombol speaker di header
+│   ├── permainan.js      ← 5. alur layar: awal → soal → umpan balik → hasil, timer, dialog
+│   ├── online.js         ← 6. koneksi Supabase: login, kirim skor, klasemen
+│   └── mulai.js          ← 7. memuat soal.json & bank-soal.json lalu menyalakan semuanya
 ├── soal.json             ← jadwal harian
 ├── bank-soal.json        ← bank soal
 └── supabase/setup.sql    ← backend: tabel, aturan akses, fungsi klasemen
@@ -144,6 +146,7 @@ kuisbolaharian/
 2. `mulai.js` memuat `soal.json` dan `bank-soal.json`, mengisi `bank` di `aturan.js`, lalu memanggil `setReady()`.
 3. `onlineInit()` di `online.js` memeriksa akun Supabase. Kalau pemain belum masuk, `permainan.js` menampilkan kotak login dari `online.js`.
 4. Setiap jawaban diproses `answer()` di `permainan.js`: skor dihitung dengan `aturan.js`, pemain berlari lewat `scene.runTo()`, dan pada soal keenam skor dikirim lewat `queueScore()` di `online.js`.
+5. Suara dimainkan `permainan.js` lewat `suara.main("nama")` di `suara.js`. Browser baru mengizinkan suara setelah pemain mengetuk layar sekali, jadi sebelum itu panggilan diabaikan tanpa error. Untuk mengubah bunyi, cari nama momennya (misalnya `benar` atau `dribble`) di bagian **Daftar suara per momen** di `suara.js`.
 
-**Ingat:** setiap kali mengubah file di `css/` atau `js/`, naikkan nomor versi `?v=…` di `index.html` (misalnya dari `?v=8` ke `?v=9`) supaya HP pemain memuat versi terbaru, bukan versi lama yang tersimpan di browser.
+**Ingat:** setiap kali mengubah file di `css/` atau `js/`, naikkan nomor versi `?v=…` di `index.html` (misalnya dari `?v=9` ke `?v=10`) supaya HP pemain memuat versi terbaru, bukan versi lama yang tersimpan di browser.
 

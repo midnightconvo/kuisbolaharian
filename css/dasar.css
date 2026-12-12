@@ -136,6 +136,20 @@ button {
   display: grid;
   place-items: center;
 }
+/* Tombol suara di header (ikon diisi js/suara.js); .off = suara mati */
+.ib.snd.off {
+  color: var(--mut);
+}
+/* HP sempit: tombol header sedikit dirampingkan supaya nama di chip profil tetap terbaca */
+@media (max-width: 380px) {
+  .hbtns {
+    gap: 4px;
+  }
+  .ib {
+    min-width: 40px;
+    padding: 0 6px;
+  }
+}
 .ib:active,
 .pbtn:active,
 .lbtn:active {

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/online.js — koneksi ke backend Supabase (urutan muat: 5)
+   js/online.js — koneksi ke backend Supabase (urutan muat: 6)
    ---------------------------------------------------------------------
    Isi    : login username/tamu + posisi, kirim skor (dengan antrean kalau
             offline), klasemen mingguan, chip & dialog profil.

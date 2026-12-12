@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/mulai.js — penyala (urutan muat: 6, paling akhir)
+   js/mulai.js — penyala (urutan muat: 7, paling akhir)
    ---------------------------------------------------------------------
    Isi    : memuat soal.json (jadwal harian) & bank-soal.json (bank soal),
             lalu menyalakan permainan dan koneksi online.

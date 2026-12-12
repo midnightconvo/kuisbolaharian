@@ -21,9 +21,10 @@
     · dasar.css     warna, font,      1. cadangan.js  soal cadangan
                     tombol, dialog    2. aturan.js    poin, gelar, WIB, pilih soal harian
     · permainan.css layar soal,       3. lapangan.js  animasi piksel di <canvas id="cv">
-                    hasil, Professor  4. permainan.js alur layar & dialog
-    · akun.css      login, profil,    5. online.js    Supabase: login, skor, klasemen
-                    klasemen          6. mulai.js     memuat soal lalu menyalakan semuanya
+                    hasil, Professor  4. suara.js     efek suara 8-bit + tombol suara
+    · akun.css      login, profil,    5. permainan.js alur layar & dialog
+                    klasemen          6. online.js    Supabase: login, skor, klasemen
+                                      7. mulai.js     memuat soal lalu menyalakan semuanya
 
   KONEKTOR: elemen ber-id di bawah ini adalah "colokan" yang dicari oleh
   JavaScript lewat $("id") atau document.getElementById("id"). Jangan ganti
@@ -32,15 +33,16 @@
   setelah ada pembaruan; naikkan angkanya setiap kali file css/js diubah.
   =====================================================================
 -->
-    <link rel="stylesheet" href="css/dasar.css?v=8" />
-    <link rel="stylesheet" href="css/permainan.css?v=8" />
-    <link rel="stylesheet" href="css/akun.css?v=8" />
+    <link rel="stylesheet" href="css/dasar.css?v=9" />
+    <link rel="stylesheet" href="css/permainan.css?v=9" />
+    <link rel="stylesheet" href="css/akun.css?v=9" />
   </head>
   <body>
     <div class="app">
       <!-- HEADER
      #home     → permainan.js (kembali ke layar awal)
      #profBtn  → online.js (chip nama + posisi; membuka dialog profil)
+     #sndBtn   → suara.js (nyalakan/matikan suara; ikon diisi suara.js)
      data-dlg  → permainan.js (openDlg: cara main / statistik / profil) -->
       <header class="hdr">
         <a class="logo" href="#" id="home" aria-label="Kuis Bola Harian, ke layar awal"
@@ -57,6 +59,7 @@
         >
         <div class="hbtns">
           <button class="ib prof" id="profBtn" type="button" data-dlg="profil" hidden></button>
+          <button class="ib snd" id="sndBtn" type="button" aria-label="Suara"></button>
           <button class="ib" type="button" data-dlg="help" aria-label="Cara main">?</button>
           <button class="ib" type="button" data-dlg="stats" aria-label="Statistik pribadi">
             <svg width="18" height="16" viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true">
@@ -149,11 +152,12 @@
     <!-- Library Supabase (dipakai online.js) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <!-- Urutan penting: file di bawah memakai nama yang dibuat file di atasnya -->
-    <script src="js/cadangan.js?v=8"></script>
-    <script src="js/aturan.js?v=8"></script>
-    <script src="js/lapangan.js?v=8"></script>
-    <script src="js/permainan.js?v=8"></script>
-    <script src="js/online.js?v=8"></script>
-    <script src="js/mulai.js?v=8"></script>
+    <script src="js/cadangan.js?v=9"></script>
+    <script src="js/aturan.js?v=9"></script>
+    <script src="js/lapangan.js?v=9"></script>
+    <script src="js/suara.js?v=9"></script>
+    <script src="js/permainan.js?v=9"></script>
+    <script src="js/online.js?v=9"></script>
+    <script src="js/mulai.js?v=9"></script>
   </body>
 </html>
